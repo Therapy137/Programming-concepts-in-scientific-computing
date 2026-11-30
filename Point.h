@@ -17,7 +17,7 @@ public:
     Point operator-(const Point &other) const;
     Point operator*(double scalar) const;
     std::size_t dimension() const;
-
+    void affiche() const;
 };
 
 
