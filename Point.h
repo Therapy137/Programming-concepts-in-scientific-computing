@@ -6,6 +6,7 @@
 #define MYPROJECT_POINT_H
 #include <initializer_list>
 #include <vector>
+#include <iostream>
 
 class Point {
 private:
@@ -17,8 +18,8 @@ public:
     Point operator-(const Point &other) const;
     Point operator*(double scalar) const;
     std::size_t dimension() const;
-    void affiche() const;
 };
+std::ostream& operator<<(std::ostream &os, const Point &pt);
 
 
 #endif //MYPROJECT_POINT_H

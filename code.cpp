@@ -7,28 +7,16 @@
 #include "GeneratedFunctions.h"
 
 using namespace std;
-
 int main(int argc, char* argv[]){
     
     Square grid2D({0,1}, 100, {0,1}, 100);
     
     if (argc > 1 && string(argv[1]) == "run"){
         
-        cout << "Midpoint : "; Midpoint(grid2D, f).integrate().affiche();
-        cout << "Trapezoidal : ";  Trapezoidal(grid2D, f).integrate().affiche();
-        cout << "Simpson : "; Simpson(grid2D, f).integrate().affiche();
+        cout << "Midpoint : " << Midpoint(grid2D, f).integrate() << endl << flush;
+        cout << "Trapezoidal : " << Trapezoidal(grid2D, f).integrate() << endl <<flush;
+        cout << "Simpson : " << Simpson(grid2D, f).integrate() << endl << flush;
 
-        Functions f2([](const Point& p) {
-        double x = p[0];
-            double y = p[1];
-            double z = p[2];
-        return Point{1/(sqrt(x*x+y*y+z*z))};});
-
-        Circle mycirc({4,4,2}, 2,200,200, 200);
-        
-        cout << Midpoint(mycirc, f2).integrate().affiche();
-        cout << Trapezoidal(mycirc, f2).integrate().affiche();
-        cout << Simpson(mycirc, f2).integrate().affiche();
 
         return 0;
     
@@ -65,8 +53,8 @@ int main(int argc, char* argv[]){
     file << "});\n\n";
     file << "#endif\n";
     file.close();
-
     int compilation = system("g++ code.cpp Grid.cpp Integration.cpp Functions.cpp Point.cpp -o code_new.exe");
+
     if (compilation == 0){
         system("code_new.exe run");system("pause");}
 

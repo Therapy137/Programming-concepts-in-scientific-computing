@@ -33,8 +33,6 @@ public:
 class Square : public Grid {
 public:
     using Grid::Grid;
-    void buildGrid() override;
-    double jacobian(const Point &p) const override;
 };
 class Circle : public Grid {
 private:

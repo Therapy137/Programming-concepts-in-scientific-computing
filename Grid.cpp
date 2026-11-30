@@ -47,17 +47,10 @@ Grid::Grid(std::initializer_list<double> x, std::size_t Nx, std::initializer_lis
     buildGrid();
 }
 
-void Grid::buildGrid() {
-    points.clear();
-    double hx = (xmax - xmin) / nx;
-    for (size_t k = 0; k <= nz; k++) {
-        double px = xmin + k * hx;
-        points.push_back(Point{px});
-    };
-}
+
 
 // Construction automatique du grillage
-void Square::buildGrid() {
+void Grid::buildGrid() {
     points.clear();
     double hx = (xmax - xmin) / nx;
     double hy = (dim >= 2) ? (ymax - ymin) / ny : 0.0;
@@ -174,9 +167,6 @@ double Circle::jacobian(const Point& p) const {
     return r * rho;
 }
 
-double Square::jacobian(const Point &p) const {
-    return 1;
-}
 
 double Grid::jacobian(const Point &p) const {
     return 1;
