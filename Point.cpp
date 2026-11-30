@@ -39,3 +39,12 @@ Point Point::operator*(double scalar) const {
 std::size_t Point::dimension() const {
     return p.size();
 };
+
+void Point::affiche() const {
+    cout << "[";
+    for (size_t i = 0; i < p.size(); ++i) {
+        cout << p[i];
+        if (i < p.size() - 1)
+            cout << ", ";}
+    cout << "]" << endl
+;}
