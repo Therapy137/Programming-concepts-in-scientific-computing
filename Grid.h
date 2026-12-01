@@ -31,8 +31,7 @@ private:
     double radius;
     std::vector<double> center;
 public:
-    Circle(std::initializer_list<double> coords,double r,std::size_t Nx,std::size_t Ny);
-    Circle(std::initializer_list<double> coords,double r,std::size_t Nx,std::size_t Ny,std::size_t Nz);
+    Circle(std::initializer_list<double> coords,std::initializer_list<size_t> N, double r);
     Point getCellCenter(std::size_t i,std::size_t j = 0, std::size_t k = 0) const override;
     double jacobian(const Point& p) const override;
     void buildGrid() override;

@@ -2,6 +2,7 @@
 #include "Point.h"
 #include <stdexcept>
 #include <iostream>
+#include <iomanip>
 
 Point::Point(std::initializer_list<double> values) : p(values) {};
 double Point::operator[](std::size_t i) const {
@@ -33,6 +34,7 @@ std::size_t Point::dimension() const {
     return p.size();};
 
 void Point::affiche() const {
+    std::cout << std::fixed << std::setprecision(8);
     std::cout << "[";
     for (size_t i = 0; i < p.size(); ++i) {
         std::cout << p[i];

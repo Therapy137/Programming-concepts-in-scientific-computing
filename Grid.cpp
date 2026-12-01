@@ -38,6 +38,7 @@ void Grid::buildGrid() {
                 double px = xmin + i * hx;
                 double py = ymin + j * hy;
                 double pz = zmin + k * hz;
+                if (dim==1) points.push_back(Point{px});
                 if (dim == 2)
                     points.push_back(Point{px, py});
                 else
@@ -74,11 +75,9 @@ double Grid::getCellMeasure() const {
     double hz = (zmax - zmin) / nz;
     return hx * hy * hz;}
 
-Circle::Circle(std::initializer_list<double> coords,double r,std::size_t Nx,std::size_t Ny)
-    : Grid({0, r, 0, 2 * M_PI}, {Nx, Ny}),radius(r), center(coords) {buildGrid();}
 
-Circle::Circle(std::initializer_list<double> coords, double r,std::size_t Nx,std::size_t Ny,std::size_t Nz)
-    :Grid({0, r, 0, 2 * M_PI, 0, M_PI}, {Nx, Ny, Nz}),radius(r),center(coords) {buildGrid();}
+Circle::Circle(std::initializer_list<double> coords, std::initializer_list<size_t> N, double r)
+    :Grid({0, r, 0, 2 * M_PI, 0, M_PI}, N),radius(r),center(coords) {buildGrid();}
 
 void Circle::buildGrid() {
     points.clear();
