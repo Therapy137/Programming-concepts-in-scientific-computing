@@ -12,7 +12,7 @@ protected:
     std::size_t dim;
     std::vector<Point> points;
 public:
-    Grid(std::initializer_list<double> bounds, std::initializer_list<std::size_t> N);
+    Grid(std::vector<double> bounds, std::vector<std::size_t> N);
     virtual double jacobian(const Point &p) const;
     virtual ~Grid() = default;
     virtual void buildGrid();
@@ -31,7 +31,7 @@ private:
     double radius;
     std::vector<double> center;
 public:
-    Circle(std::initializer_list<double> coords,std::initializer_list<size_t> N, double r);
+    Circle(std::vector<double> coords, std::vector<size_t> N, double r);
     Point getCellCenter(std::size_t i,std::size_t j = 0, std::size_t k = 0) const override;
     double jacobian(const Point& p) const override;
     void buildGrid() override;

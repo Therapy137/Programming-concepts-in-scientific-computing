@@ -3,7 +3,7 @@
 
 // Constructeur 1D
 
-Grid::Grid(std::initializer_list<double> bounds, std::initializer_list<std::size_t> N){
+Grid::Grid(std::vector<double> bounds, std::vector<std::size_t> N){
     dim = N.size();
     auto b = bounds.begin();
     auto n = N.begin();
@@ -76,7 +76,7 @@ double Grid::getCellMeasure() const {
     return hx * hy * hz;}
 
 
-Circle::Circle(std::initializer_list<double> coords, std::initializer_list<size_t> N, double r)
+Circle::Circle(std::vector<double> coords, std::vector<size_t> N, double r)
     :Grid({0, r, 0, 2 * M_PI, 0, M_PI}, N),radius(r),center(coords) {buildGrid();}
 
 void Circle::buildGrid() {
