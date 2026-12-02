@@ -1,122 +1,95 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-#include "Grid.h"
-#include "integration.h"
-#include "Point.h"
-#include "Generated_Functions.h"
-#include "Generated_Domain.h"
 
+#include "File.h"
+#include <limits>
 using namespace std;
 
-void run_simulation(Grid& grid, Functions& f);
+template <typename T>
+T getInput(std::string text) {
+    T value;
+    cout << text << flush;
+    while (!(cin >> value)) {
+        cout << "Erreur de lecture, veuillez recommencer" << endl;
+        cin.clear();
+        cin.ignore(numeric_limits<streamsize>::max(), '\n');
+        cout << text <<flush;
+    };
+    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    return value;
+}
 
-int main(int argc, char* argv[]){
+int main(int argc, char *argv[]) {
 
-    if (argc > 1 && string(argv[1]) == "run") {
-        run_simulation(grid, f);
-        return 0;}
+    int n=0, m=0;
 
-    int n, m;
-
-    cout << "Quelle dimension du domaine souhaitez-vous utiliser ? (1, 2 ou 3) : "<< flush;
-    cin >> n;
+    while ((n<1) || (n>3)) n = getInput<int>("Quelle dimension du domaine souhaitez-vous utiliser ? (1, 2 ou 3) : ");
 
     vector<double> bounds;
     vector<double> center;
     vector<size_t> N;
 
-    ofstream file_domain("Generated_Domain.h");
-    file_domain << "#ifndef GENERATED_DOMAIN_H\n";
-    file_domain << "#define GENERATED_DOMAIN_H\n\n";
-    file_domain << "#include \"Grid.h\"\n";
-    file_domain << "#include <vector>\n\n";
 
-    cout << "Voulez-vous utiliser un domaine rectangulaire (entrez 0) ou spherique (entrez 1) ? ";
     int domain_type;
-    cin >> domain_type;
+    if (n != 1) {
+        do {domain_type = getInput<int>("Voulez-vous utiliser un domaine rectangulaire (entrez 0) ou spherique (entrez 1) :");} while ((domain_type != 0) && (domain_type != 1));
+    } else { domain_type = 0; }
+
+
     if (domain_type == 1) {
         double radius;
         for (int i = 0; i < n; ++i) {
             double x;
-            cout << "Entrez la coordonee du centre pour la dimension " << i + 1 << ": ";
-            cin >> x;
-            center.push_back(x);}
-        cout << "Entrez le rayon du sphere/boule : ";
-        cin >> radius;
-        for (int i = 0; i < n; ++i) {
-        size_t num;
-        cout << "Entrez le nombre de subdivisions pour la dimension " << i + 1 << " : ";
-        cin >> num;
-        N.push_back(num);}
+            x = getInput<double>("Entrez la coordonee du centre pour la dimension "+ std::to_string(i + 1) + ": ");
+            center.push_back(x);
+        }
 
-        file_domain << "inline Circle grid({";
-        for (size_t i = 0; i < center.size(); ++i) {
-            file_domain << center[i];
-            if (i < center.size() - 1) file_domain << ", ";}
-        file_domain << "}, {";
-        for (size_t i = 0; i < N.size(); ++i) {
-            file_domain << N[i];
-            if (i < N.size() - 1) file_domain << ", ";}
-        file_domain << "}, " << radius << ");\n\n";}
-    else {
+        do {radius = getInput<double>("Entrez le rayon de la sphere/boule : ");} while (radius <= 0);
         for (int i = 0; i < n; ++i) {
-            double min, max;
-            cout << "Entrez les bornes pour la dimension " << i + 1 << " (min max) : ";
-            cin >> min >> max;
+            int num;
+            do {num = getInput<int>("Entrez le nombre de subdivisions pour la dimension " + std::to_string(i+1) + " (doit etre pair) : ");} while (num < 1 || num%2 != 0);
+            N.push_back(num);
+        }
+        DomainFile("Generated_Domain.h", center, N, radius).write();
+
+    } else {
+        for (int i = 0; i < n; ++i) {
+            double min = 1, max=0;
+            do {
+                min = getInput<double>("Entrez la valeur min pour la dimension " + std::to_string(i+1) + " (max > min) : ");
+                max = getInput<double>("Entrez la valeur max pour la dimension " + std::to_string(i+1) + " (max > min) : ");
+            } while (min >= max);
             bounds.push_back(min);
-            bounds.push_back(max);}
+            bounds.push_back(max);
+        }
         for (int i = 0; i < n; ++i) {
-            size_t num;
-            cout << "Entrez le nombre de subdivisions pour la dimension " << i + 1 << " : ";
-            cin >> num;
-            N.push_back(num);}
+            int num;
+            do {num = getInput<int>("Entrez le nombre de subdivisions pour la dimension " + std::to_string(i+1) + " (doit etre pair) : ");} while (num%2!=0 || num <1);
+            N.push_back(num);
+            num = 0;
+        }
+        DomainFile("Generated_Domain.h",bounds, N).write();
+    }
 
-        file_domain << "inline Grid grid({";
-        for (size_t i = 0; i < bounds.size(); ++i) {
-            file_domain << bounds[i];
-            if (i < bounds.size() - 1) file_domain << ", ";}
-        file_domain << "}, {";
-        for (size_t i = 0; i < N.size(); ++i) {
-            file_domain << N[i];
-            if (i < N.size() - 1) file_domain << ", ";}
-        file_domain << "});\n\n";}
-    file_domain << "#endif\n";
-    file_domain.close();
 
-    cout << "Quelle dimension souhaitez-vous pour l'espace d'arrivee de f (R^m) : "; cin >> m;
-    cin.ignore();
-    ofstream file_function("Generated_Functions.h");
+    do {m = getInput<int>("Quelle dimension souhaitez-vous pour l'espace d'arrivee de f (R^m) : ");} while (m<1 || m>3);
+
     vector<string> expressions(m);
-    cout << "Entrez les expressions des fonctions f_i en utilisant la syntaxe C++, par exemple exp(-x*x)*cos(y) + z :\n";
-    for (int i = 0; i < m; ++i){
-        cout << "f" << i + 1 << " = ";
-        getline(cin, expressions[i]);}
-    file_function << "#ifndef GENERATED_FUNCTIONS_H\n";
-    file_function << "#define GENERATED_FUNCTIONS_H\n\n";
-    file_function << "#include \"Functions.h\"\n";
-    file_function << "#include <cmath>\n\n";
-    file_function << "inline Functions f([](const Point& p) {\n";
-    for (int j = 0; j < n; ++j) {
-        char variable = 'x' + j;
-        file_function << "    double " << variable << " = p[" << j << "];\n";}
-    file_function << "    return Point{";
+    cout <<
+            "Entrez les expressions des fonctions f_i en utilisant la syntaxe C++, par exemple exp(-x*x)*cos(y) + z :\n";
     for (int i = 0; i < m; ++i) {
-        file_function << " " << expressions[i];
-        if (i < m - 1)
-            file_function << ",";}
-    file_function << "};";
-    file_function << "});\n\n";
-    file_function << "#endif\n";
-    file_function.close();
-    int compilation = system("g++ code.cpp Grid.cpp Integration.cpp Functions.cpp Point.cpp -o code_new.exe");
-    if (compilation == 0){system("code_new.exe run");system("pause");}
-    file_function.close();
+        cout << "f" << i + 1 << " = ";
+        getline(cin, expressions[i]);
+    }
+    FunctionFile("Generated_Functions.h", n, expressions).write();
+
+    int compilation = system("g++ ex_code.cpp Grid.cpp Integration.cpp Functions.cpp Point.cpp -o code_new.exe");
+    if (compilation == 0) {
+        system("code_new.exe run");
+        system("pause");
+    }
     return 0;
 }
 
-void run_simulation(Grid& grid, Functions& f) {
-    cout << "Midpoint : "; Midpoint(grid, f).integrate().affiche();
-    cout << "Trapezoidal : "; Trapezoidal(grid, f).integrate().affiche();
-    cout << "Simpson : "; Simpson(grid, f).integrate().affiche();
-}
+

@@ -3,7 +3,7 @@
 #define MYPROJECT_FUNCTIONS_H
 #include "Point.h"
 #include <functional>
-#include <iostream>
+
 
 class Functions {
 protected:

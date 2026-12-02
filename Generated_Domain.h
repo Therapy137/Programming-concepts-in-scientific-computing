@@ -4,6 +4,6 @@
 #include "Grid.h"
 #include <vector>
 
-inline Grid grid({0, 1, 0, 1, 0, 1}, {10, 10, 10});
+inline Grid grid({0.000000, 2.000000}, {1000});
 
 #endif
