@@ -1,6 +1,3 @@
-//
-// Created by Theo on 02.12.2026.
-//
 #include "Grid.h"
 #include <iostream>
 #include "Functions.h"
@@ -24,12 +21,13 @@ int main(int argc, char *argv[]) {
         Point cs = summ;
         int i = 1;
         for (const auto &g : grids) {
+            cout << "Calcul pour le domaine " << i << flush <<endl;
             cm = Midpoint(*g,f).integrate();
             ct = Trapezoidal(*g,f).integrate();
             cs = Simpson(*g,f).integrate();
-            cout << "Midpoint pour le domaine " << i << " : " << cm << endl;
-            cout << "Trapezoidal pour le domaine " << i << " : " << ct << endl;
-            cout << "Simpson pour le domaine " << i << " : " << cs << endl;
+            cout << "Midpoint pour le domaine " << i << " : " << cm << flush<< endl;
+            cout << "Trapezoidal pour le domaine " << i << " : " << ct << flush<< endl;
+            cout << "Simpson pour le domaine " << i << " : " << cs << flush<< endl << endl;
             summ = summ + cm;
             sumt = sumt+ ct;
             sums = sums + cs;

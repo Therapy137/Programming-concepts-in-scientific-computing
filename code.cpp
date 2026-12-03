@@ -21,36 +21,36 @@ T getInput(std::string text) {
 }
 
 int main(int argc, char *argv[]) {
-    int n, m, domain_number, domain_type;
+    int domainDim, funcDim, domNum, domType;
 
     DomainFile domfile("Generated_Domain.h");
     do {
-        n = getInput<int>("Quelle dimension du domaine souhaitez-vous utiliser ? (1, 2 ou 3) : ");
-    } while ((n < 1) || (n > 3));
+        domainDim = getInput<int>("Quelle dimension du domaine souhaitez-vous utiliser ? (1, 2 ou 3) : ");
+    } while ((domainDim < 1) || (domainDim > 3));
 
 
-    do { domain_number = getInput<int>("Combien de domaines souhaitez-vous utiliser ? : "); } while (domain_number < 1);
-    for (int k = 0; k < domain_number; ++k) {
+    do { domNum = getInput<int>("Combien de domaines souhaitez-vous utiliser ? : "); } while (domNum < 1);
+    for (int k = 0; k < domNum; ++k) {
         vector<double> bounds, center;
         vector<size_t> N;
-        if (n != 1) {
+        if (domainDim != 1) {
             do {
-                domain_type = getInput<int>(
+                domType = getInput<int>(
                     "Voulez-vous utiliser un domaine rectangulaire (entrez 0) ou spherique (entrez 1) :");
-            } while ((domain_type != 0) && (domain_type != 1));
-        } else { domain_type = 0; }
+            } while ((domType != 0) && (domType != 1));
+        } else { domType = 0; }
 
 
-        if (domain_type == 1) {
+        if (domType == 1) {
             double radius;
-            for (int i = 0; i < n; ++i) {
+            for (int i = 0; i < domainDim; ++i) {
                 double x;
                 x = getInput<double>("Entrez la coordonee du centre pour la dimension " + std::to_string(i + 1) + ": ");
                 center.push_back(x);
             }
 
             do { radius = getInput<double>("Entrez le rayon de la sphere/boule : "); } while (radius <= 0);
-            for (int i = 0; i < n; ++i) {
+            for (int i = 0; i < domainDim; ++i) {
                 int num;
                 do {
                     num = getInput<int>(
@@ -61,7 +61,7 @@ int main(int argc, char *argv[]) {
             }
             domfile.addDomain(center, N, radius);
         } else {
-            for (int i = 0; i < n; ++i) {
+            for (int i = 0; i < domainDim; ++i) {
                 double min = 1, max = 0;
                 do {
                     min = getInput<double>(
@@ -72,7 +72,7 @@ int main(int argc, char *argv[]) {
                 bounds.push_back(min);
                 bounds.push_back(max);
             }
-            for (int i = 0; i < n; ++i) {
+            for (int i = 0; i < domainDim; ++i) {
                 int num;
                 do {
                     num = getInput<int>(
@@ -82,7 +82,7 @@ int main(int argc, char *argv[]) {
                 N.push_back(num);
                 num = 0;
             }
-            domfile.addDomain( bounds, N);
+            domfile.addDomain(bounds, N);
         }
         bounds.clear();
         center.clear();
@@ -91,17 +91,19 @@ int main(int argc, char *argv[]) {
     domfile.bottom();
     domfile.write();
     do {
-        m = getInput<int>("Quelle dimension souhaitez-vous pour l'espace d'arrivee de f (R^m) : ");
-    } while (m < 1 || m > 3);
+        funcDim = getInput<int>("Quelle dimension souhaitez-vous pour l'espace d'arrivee de f (R^m) : ");
+    } while (funcDim < 1 || funcDim > 3);
 
-    vector<string> expressions(m);
-    for (int i = 0; i < m; ++i) {
-
-        do {expressions[i] = getInput<string>("Entrez les expressions des fonctions f_i en utilisant la syntaxe C++, par exemple exp(-x*x)*cos(y) + z :\nf" + std::to_string(i+1) + " : ");}
-        while ((expressions[i].find('y') != std::string::npos && n<2) || (expressions[i].find('z') != std::string::npos && n<3));
-
+    vector<string> expressions(funcDim);
+    for (int i = 0; i < funcDim; ++i) {
+        do {
+            expressions[i] = getInput<string>(
+                "Entrez les expressions des fonctions f_i en utilisant la syntaxe C++, par exemple exp(-x*x)*cos(y) + z :\nf"
+                + std::to_string(i + 1) + " : ");
+        } while ((expressions[i].find('y') != std::string::npos && domainDim < 2) || (
+                     expressions[i].find('z') != std::string::npos && domainDim < 3));
     }
-    FunctionFile("Generated_Functions.h", n, expressions).write();
+    FunctionFile("Generated_Functions.h", domainDim, expressions).write();
 
     int compilation = system("g++ ex_code.cpp Grid.cpp Integration.cpp Functions.cpp Point.cpp -o code_new.exe");
     if (compilation == 0) {

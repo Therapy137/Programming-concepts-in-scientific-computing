@@ -1,7 +1,6 @@
 
 #include "Point.h"
 #include <stdexcept>
-#include <iostream>
 #include <iomanip>
 
 Point::Point(std::initializer_list<double> values) : p(values) {};

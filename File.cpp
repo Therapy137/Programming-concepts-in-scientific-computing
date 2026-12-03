@@ -1,7 +1,3 @@
-//
-// Created by Theo on 02.12.2026.
-//
-
 #include "File.h"
 
 #include <fstream>

@@ -1,6 +1,3 @@
-//
-// Created by Theo on 02.12.2026.
-//
 
 #ifndef MYPROJECT_FILE_H
 #define MYPROJECT_FILE_H
