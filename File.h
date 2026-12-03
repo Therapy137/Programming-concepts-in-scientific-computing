@@ -19,19 +19,16 @@ public:
 };
 
 class DomainFile : public File {
-private:
-    int domainType;
-
 public:
-    DomainFile(std::string fname, std::vector<double> &bounds, std::vector<size_t> &N);
-
-    DomainFile(std::string fname, std::vector<double> &coords, std::vector<size_t> &N, double &radius);
+    DomainFile(std::string fname);
+    void addDomain(std::vector<double> &center, std::vector<size_t> &N, double &r);
+    void addDomain(std::vector<double> &bounds, std::vector<size_t> &N);
+    void bottom();
 };
 
 class FunctionFile : public File {
 private:
-    int m;
-    size_t domSize;
+    size_t m;
 
 public:
     FunctionFile(std::string fname, int &domDim, std::vector<std::string> &expres);

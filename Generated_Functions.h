@@ -6,6 +6,7 @@
 
 inline Functions f([](const Point& p) {
     double x = p[0];
-    return Point{ 2*x};});
+    double y = p[1];
+    return Point{ x*y, y+x};});
 
 #endif

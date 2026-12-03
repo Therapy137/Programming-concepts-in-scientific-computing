@@ -39,7 +39,7 @@ void Grid::buildGrid() {
                 double py = ymin + j * hy;
                 double pz = zmin + k * hz;
                 if (dim==1) points.push_back(Point{px});
-                if (dim == 2)
+                else if (dim == 2)
                     points.push_back(Point{px, py});
                 else
                     points.push_back(Point{px, py, pz});}}}}

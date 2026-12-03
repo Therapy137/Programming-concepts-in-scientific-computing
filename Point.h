@@ -10,6 +10,7 @@ private:
     std::vector<double> p;
 public:
     double operator[](std::size_t i) const;
+    Point();
     Point(std::initializer_list<double> values);
     Point operator+(const Point &other) const;
     Point operator-(const Point &other) const;
@@ -17,5 +18,5 @@ public:
     std::size_t dimension() const;
     void affiche() const;
 };
-
+std::ostream& operator<<(std::ostream &os, const Point &pt);
 #endif //MYPROJECT_POINT_H

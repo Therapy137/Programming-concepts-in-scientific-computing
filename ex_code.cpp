@@ -13,17 +13,32 @@
 
 using namespace std;
 
-void run_simulation(Grid &grid, Functions &f) {
-    cout << "Midpoint : ";
-    Midpoint(grid, f).integrate().affiche();
-    cout << "Trapezoidal : ";
-    Trapezoidal(grid, f).integrate().affiche();
-    cout << "Simpson : ";
-    Simpson(grid, f).integrate().affiche();
-}
 int main(int argc, char *argv[]) {
     if (argc > 1 && string(argv[1]) == "run") {
-        run_simulation(grid, f);
+        auto grids = createGrid();
+        Point summ = f.evaluate(grids[0]->getCellCenter(0, 0, 0)) * 0.0;
+        Point sumt = summ;
+        Point sums = summ;
+        Point cm = summ;
+        Point ct = summ;
+        Point cs = summ;
+        double i = 1;
+        for (const auto &g : grids) {
+            cm = Midpoint(*g,f).integrate();
+            ct = Trapezoidal(*g,f).integrate();
+            cs = Simpson(*g,f).integrate();
+            cout << "Midpoint pour le domaine " << i << " : " << cm << endl;
+            cout << "Trapezoidal pour le domaine " << i << " : " << ct << endl;
+            cout << "Simpson pour le domaine " << i << " : " << cs << endl;
+            summ = summ + cm;
+            sumt = sumt+ ct;
+            sums = sums + cs;
+            i++;
+        }
+        cout << "Somme des domaines : " << endl;
+        cout << "Midpoint : " << summ << endl;
+        cout << "Trapezoidal : " << sumt << endl;
+        cout << "Simpson : " << sums << endl;
         return 0;
     }
 }
