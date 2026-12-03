@@ -95,11 +95,11 @@ int main(int argc, char *argv[]) {
     } while (m < 1 || m > 3);
 
     vector<string> expressions(m);
-    cout <<
-            "Entrez les expressions des fonctions f_i en utilisant la syntaxe C++, par exemple exp(-x*x)*cos(y) + z :\n";
     for (int i = 0; i < m; ++i) {
-        cout << "f" << i + 1 << " = ";
-        getline(cin, expressions[i]);
+
+        do {expressions[i] = getInput<string>("Entrez les expressions des fonctions f_i en utilisant la syntaxe C++, par exemple exp(-x*x)*cos(y) + z :\nf" + std::to_string(i+1) + " : ");}
+        while ((expressions[i].find('y') != std::string::npos && n<2) || (expressions[i].find('z') != std::string::npos && n<3));
+
     }
     FunctionFile("Generated_Functions.h", n, expressions).write();
 

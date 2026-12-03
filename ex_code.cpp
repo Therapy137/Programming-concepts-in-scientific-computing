@@ -22,7 +22,7 @@ int main(int argc, char *argv[]) {
         Point cm = summ;
         Point ct = summ;
         Point cs = summ;
-        double i = 1;
+        int i = 1;
         for (const auto &g : grids) {
             cm = Midpoint(*g,f).integrate();
             ct = Trapezoidal(*g,f).integrate();
@@ -35,10 +35,12 @@ int main(int argc, char *argv[]) {
             sums = sums + cs;
             i++;
         }
-        cout << "Somme des domaines : " << endl;
-        cout << "Midpoint : " << summ << endl;
-        cout << "Trapezoidal : " << sumt << endl;
-        cout << "Simpson : " << sums << endl;
+        if (grids.size()>1) {
+            cout << "Somme des domaines : " << endl;
+            cout << "Midpoint : " << summ << endl;
+            cout << "Trapezoidal : " << sumt << endl;
+            cout << "Simpson : " << sums << endl;
+        }
         return 0;
     }
 }
