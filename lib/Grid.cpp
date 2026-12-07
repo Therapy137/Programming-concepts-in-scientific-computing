@@ -99,7 +99,7 @@ double Grid::GetCellMeasure() const {
 
 
 Circle::Circle(std::vector<double> coords, std::vector<size_t> N, double r)
-    : Grid({0, r, 0, 2 * M_PI, 0, M_PI}, N), radius(r), center(coords) { BuildGrid(); }
+    : Grid({0, r, 0, 2 * M_PI, 0, M_PI}, N), radius_(r), center_(coords) { BuildGrid(); }
 
 void Circle::BuildGrid() {
     points_.clear();
@@ -112,14 +112,14 @@ void Circle::BuildGrid() {
                 double r = xmin_ + i * hr;
                 double theta = ymin_ + j * htheta;
                 if (dim_ == 2) {
-                    double px = center[0] + r * std::cos(theta);
-                    double py = center[1] + r * std::sin(theta);
+                    double px = center_[0] + r * std::cos(theta);
+                    double py = center_[1] + r * std::sin(theta);
                     points_.push_back(Point{px, py});
                 } else if (dim_ == 3) {
                     double phi = zmin_ + k * hphi;
-                    double px = center[0] + r * std::sin(phi) * std::cos(theta);
-                    double py = center[1] + r * std::sin(phi) * std::sin(theta);
-                    double pz = center[2] + r * std::cos(phi);
+                    double px = center_[0] + r * std::sin(phi) * std::cos(theta);
+                    double py = center_[1] + r * std::sin(phi) * std::sin(theta);
+                    double pz = center_[2] + r * std::cos(phi);
                     points_.push_back(Point{px, py, pz});
                 }
             }
@@ -130,24 +130,24 @@ void Circle::BuildGrid() {
 Point Circle::GetCellCenter(std::size_t i, std::size_t j, std::size_t k) const {
     double r = xmin_ + (i + 0.5) * (xmax_ - xmin_) / nx_;
     double theta = ymin_ + (j + 0.5) * (ymax_ - ymin_) / ny_;
-    if (dim_ == 2) return Point{center[0] + r * std::cos(theta), center[1] + r * std::sin(theta)};
+    if (dim_ == 2) return Point{center_[0] + r * std::cos(theta), center_[1] + r * std::sin(theta)};
     double phi = zmin_ + (k + 0.5) * (zmax_ - zmin_) / nz_;
     return Point{
-        center[0] + r * std::sin(phi) * std::cos(theta),
-        center[1] + r * std::sin(phi) * std::sin(theta),
-        center[2] + r * std::cos(phi)
+        center_[0] + r * std::sin(phi) * std::cos(theta),
+        center_[1] + r * std::sin(phi) * std::sin(theta),
+        center_[2] + r * std::cos(phi)
     };
 }
 
 double Circle::Jacobian(const Point &p) const {
-    double dx = p[0] - center[0];
-    double dy = p[1] - center[1];
+    double dx = p[0] - center_[0];
+    double dy = p[1] - center_[1];
     if (dim_ == 2) {
         // |det(J)| = r
         return std::sqrt(dx * dx + dy * dy);
     }
     // In 3D spherical coordinates: |det(J)| = r^2 * sin(phi) = r * sqrt(dx^2 + dy^2)
-    double dz = p[2] - center[2];
+    double dz = p[2] - center_[2];
     double r = std::sqrt(dx * dx + dy * dy + dz * dz);
     double rho = std::sqrt(dx * dx + dy * dy);
     return r * rho;

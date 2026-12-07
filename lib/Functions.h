@@ -3,14 +3,17 @@
 #include "Point.h"
 #include <functional>
 
-
+/**
+ * @brief Correspond à une fonction f : R^m -> R^m.
+ */
 class Functions {
 protected:
-    std::function<Point(const Point&)> f;
+    std::function<Point(const Point&)> f; ///< Fonction (souvent lambda) qui définit l'expresssion de la fonction
 public:
-    Functions() = default;
-    virtual ~Functions() = default;
-    Functions(std::function<Point(const Point &)> func);
+    Functions(std::function<Point(const Point &)> func); ///< Constructeur avec une fonction en argument
+    /**
+     * @brief Évalue la fonction en un point p dans R^m.
+     */
     Point evaluate(const Point &p) const; };
 
 

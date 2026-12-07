@@ -6,7 +6,13 @@
 
 #include "lib/File.h"
 
-
+/**@brief permet de faire une demande à l'utilisateur en s'assurant que le type soit valide
+ *
+ *
+ * @tparam T Type de la variable pour laquelle l'utilisateur doit entrer une valeur
+ * @param text Prompt auquel l'utilisateur doit répondre
+ * @return Entrée de l'utilisateur
+ */
 template<typename T>
 T getInput(std::string text) {
     T value;
@@ -21,6 +27,14 @@ T getInput(std::string text) {
     return value;
 }
 
+/**
+ * @file code.cpp
+ * @brief Permet de chercher les entrées de l'utilisateur
+ *
+ * Afin de permettre à l'utilisateur d'entrer une fonction sous forme littérale, une solution est de créer un autre
+ * fichier et de le compiler avec l'expression entrée par l'utilisateur. C'est pour cette raison qu'il y a
+ * le fichier ex_code.cpp qui permet l'execution avec le domaine et la fonction entrée par l'utilisateur.
+ */
 int main(int argc, char *argv[]) {
     int domain_dim = 0, func_dim = 0, domain_num = 0, domain_type = -1;
     std::string const domain_file_name = "Generated_Domains.h";
