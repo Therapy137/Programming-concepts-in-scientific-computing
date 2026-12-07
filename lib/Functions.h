@@ -1,6 +1,5 @@
-
-#ifndef MYPROJECT_FUNCTIONS_H
-#define MYPROJECT_FUNCTIONS_H
+#ifndef PCSC_FUNCTIONS_H_
+#define PCSC_FUNCTIONS_H_
 #include "Point.h"
 #include <functional>
 
@@ -15,4 +14,4 @@ public:
     Point evaluate(const Point &p) const; };
 
 
-#endif //MYPROJECT_FUNCTIONS_H
+#endif //PCSC_FUNCTIONS_H_

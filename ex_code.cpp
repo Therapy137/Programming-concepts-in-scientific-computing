@@ -1,43 +1,44 @@
-#include "Grid.h"
 #include <iostream>
-#include "Functions.h"
-#include "Integration.h"
-#include "Generated_Domain.h"
-#include "Generated_Functions.h"
-#include "Point.h"
-
 #include <string>
 
-using namespace std;
+#include "lib/Functions.h"
+#include "lib/Integration.h"
+#include "lib/Point.h"
+#include "generated/Generated_Domains.h"
+#include "generated/Generated_Function.h"
+
+
 
 int main(int argc, char *argv[]) {
-    if (argc > 1 && string(argv[1]) == "run") {
-        auto grids = createGrid();
-        Point summ = f.evaluate(grids[0]->getCellCenter(0, 0, 0)) * 0.0;
+    if (argc > 1 && std::string(argv[1]) == "run") {
+        auto grids = CreateGrid();
+        Point summ = f.evaluate(grids[0]->GetCellCenter(0, 0, 0)) * 0.0;
         Point sumt = summ;
         Point sums = summ;
         Point cm = summ;
         Point ct = summ;
         Point cs = summ;
         int i = 1;
-        for (const auto &g : grids) {
-            cout << "Calcul pour le domaine " << i << flush <<endl;
-            cm = Midpoint(*g,f).integrate();
-            ct = Trapezoidal(*g,f).integrate();
-            cs = Simpson(*g,f).integrate();
-            cout << "Midpoint pour le domaine " << i << " : " << cm << flush<< endl;
-            cout << "Trapezoidal pour le domaine " << i << " : " << ct << flush<< endl;
-            cout << "Simpson pour le domaine " << i << " : " << cs << flush<< endl << endl;
+        for (const auto &g: grids) {
+            std::cout << "=======================================================" << std::flush << std::endl;
+            std::cout << "-> Calcul pour le domaine " << i << std::flush << std::endl;
+            cm = Midpoint(*g, f).Integrate();
+            ct = Trapezoidal(*g, f).Integrate();
+            cs = Simpson(*g, f).Integrate();
+            std::cout << "Midpoint pour le domaine " << i << " : " << cm << std::flush << std::endl;
+            std::cout << "Trapezoidal pour le domaine " << i << " : " << ct << std::flush << std::endl;
+            std::cout << "Simpson pour le domaine " << i << " : " << cs << std::flush << std::endl;
             summ = summ + cm;
-            sumt = sumt+ ct;
+            sumt = sumt + ct;
             sums = sums + cs;
             i++;
         }
-        if (grids.size()>1) {
-            cout << "Somme des domaines : " << endl;
-            cout << "Midpoint : " << summ << endl;
-            cout << "Trapezoidal : " << sumt << endl;
-            cout << "Simpson : " << sums << endl;
+        if (grids.size() > 1) {
+            std::cout << "-------------------------------------------------------" << std::flush << std::endl;
+            std::cout << "-> Somme des domaines : " << std::endl;
+            std::cout << "Midpoint : " << summ << std::endl;
+            std::cout << "Trapezoidal : " << sumt << std::endl;
+            std::cout << "Simpson : " << sums << std::endl;
         }
         return 0;
     }

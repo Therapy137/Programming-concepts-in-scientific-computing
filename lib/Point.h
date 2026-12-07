@@ -1,13 +1,13 @@
 
-#ifndef MYPROJECT_POINT_H
-#define MYPROJECT_POINT_H
+#ifndef PCSC_POINT_H_
+#define PCSC_POINT_H_
 #include <initializer_list>
 #include <iostream>
 #include <vector>
 
 class Point {
 private:
-    std::vector<double> p;
+    std::vector<double> p_;
 public:
     double operator[](std::size_t i) const;
     Point();
@@ -15,8 +15,7 @@ public:
     Point operator+(const Point &other) const;
     Point operator-(const Point &other) const;
     Point operator*(double scalar) const;
-    std::size_t dimension() const;
-    void affiche() const;
+    std::size_t Dimension() const;
 };
 std::ostream& operator<<(std::ostream &os, const Point &pt);
-#endif //MYPROJECT_POINT_H
+#endif //PCSC_POINT_H_

@@ -1,56 +1,63 @@
 #include <iostream>
 #include <fstream>
 #include <string>
-
-#include "File.h"
+#include <vector>
 #include <limits>
-using namespace std;
+
+#include "lib/File.h"
+
 
 template<typename T>
 T getInput(std::string text) {
     T value;
-    cout << text << flush;
-    while (!(cin >> value)) {
-        cout << "Erreur de lecture, veuillez recommencer" << endl;
-        cin.clear();
-        cin.ignore(numeric_limits<streamsize>::max(), '\n');
-        cout << text << flush;
-    };
-    cin.ignore(numeric_limits<streamsize>::max(), '\n');
+    std::cout << text << std::flush;
+    while (!(std::cin >> value)) {
+        std::cout << "Erreur de lecture, veuillez recommencer" << std::endl;
+        std::cin.clear();
+        std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
+        std::cout << text << std::flush;
+    }
+    std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
     return value;
 }
 
 int main(int argc, char *argv[]) {
-    int domainDim, funcDim, domNum, domType;
-
-    DomainFile domfile("Generated_Domain.h");
+    int domain_dim = 0, func_dim = 0, domain_num = 0, domain_type = -1;
+    std::string const domainFileName = "generated/Generated_Domains.h";
+    DomainFile domfile(domainFileName);
     do {
-        domainDim = getInput<int>("Quelle dimension du domaine souhaitez-vous utiliser ? (1, 2 ou 3) : ");
-    } while ((domainDim < 1) || (domainDim > 3));
+        domain_dim = getInput<int>("Quelle dimension du domaine souhaitez-vous utiliser ? (1, 2 ou 3) : ");
+    } while ((domain_dim < 1) || (domain_dim > 3));
 
 
-    do { domNum = getInput<int>("Combien de domaines souhaitez-vous utiliser ? : "); } while (domNum < 1);
-    for (int k = 0; k < domNum; ++k) {
-        vector<double> bounds, center;
-        vector<size_t> N;
-        if (domainDim != 1) {
+    do {
+        domain_num = getInput<int>("Combien de domaines souhaitez-vous utiliser ? : ");
+    } while (domain_num < 1);
+    for (int k = 0; k < domain_num; ++k) {
+        std::vector<double> bounds, center;
+        std::vector<size_t> N;
+        if (domain_dim != 1) {
             do {
-                domType = getInput<int>(
+                domain_type = getInput<int>(
                     "Voulez-vous utiliser un domaine rectangulaire (entrez 0) ou spherique (entrez 1) :");
-            } while ((domType != 0) && (domType != 1));
-        } else { domType = 0; }
+            } while ((domain_type != 0) && (domain_type != 1));
+        } else {
+            domain_type = 0;
+        }
 
 
-        if (domType == 1) {
+        if (domain_type == 1) {
             double radius;
-            for (int i = 0; i < domainDim; ++i) {
+            for (int i = 0; i < domain_dim; ++i) {
                 double x;
                 x = getInput<double>("Entrez la coordonee du centre pour la dimension " + std::to_string(i + 1) + ": ");
                 center.push_back(x);
             }
 
-            do { radius = getInput<double>("Entrez le rayon de la sphere/boule : "); } while (radius <= 0);
-            for (int i = 0; i < domainDim; ++i) {
+            do {
+                radius = getInput<double>("Entrez le rayon de la sphere/boule : ");
+            } while (radius <= 0);
+            for (int i = 0; i < domain_dim; ++i) {
                 int num;
                 do {
                     num = getInput<int>(
@@ -59,9 +66,9 @@ int main(int argc, char *argv[]) {
                 } while (num < 1 || num % 2 != 0);
                 N.push_back(num);
             }
-            domfile.addDomain(center, N, radius);
+            domfile.AddDomain(center, N, radius);
         } else {
-            for (int i = 0; i < domainDim; ++i) {
+            for (int i = 0; i < domain_dim; ++i) {
                 double min = 1, max = 0;
                 do {
                     min = getInput<double>(
@@ -72,7 +79,7 @@ int main(int argc, char *argv[]) {
                 bounds.push_back(min);
                 bounds.push_back(max);
             }
-            for (int i = 0; i < domainDim; ++i) {
+            for (int i = 0; i < domain_dim; ++i) {
                 int num;
                 do {
                     num = getInput<int>(
@@ -82,30 +89,31 @@ int main(int argc, char *argv[]) {
                 N.push_back(num);
                 num = 0;
             }
-            domfile.addDomain(bounds, N);
+            domfile.AddDomain(bounds, N);
         }
         bounds.clear();
         center.clear();
         N.clear();
     }
-    domfile.bottom();
-    domfile.write();
+    domfile.Bottom();
+    domfile.Write();
     do {
-        funcDim = getInput<int>("Quelle dimension souhaitez-vous pour l'espace d'arrivee de f (R^m) : ");
-    } while (funcDim < 1 || funcDim > 3);
+        func_dim = getInput<int>("Quelle dimension souhaitez-vous pour l'espace d'arrivee de f (R^m) : ");
+    } while (func_dim < 1 || func_dim > 3);
 
-    vector<string> expressions(funcDim);
-    for (int i = 0; i < funcDim; ++i) {
+    std::vector<std::string> expressions(func_dim);
+    for (int i = 0; i < func_dim; ++i) {
         do {
-            expressions[i] = getInput<string>(
+            expressions[i] = getInput<std::string>(
                 "Entrez les expressions des fonctions f_i en utilisant la syntaxe C++, par exemple exp(-x*x)*cos(y) + z :\nf"
                 + std::to_string(i + 1) + " : ");
-        } while ((expressions[i].find('y') != std::string::npos && domainDim < 2) || (
-                     expressions[i].find('z') != std::string::npos && domainDim < 3));
+        } while ((expressions[i].find('y') != std::string::npos && domain_dim < 2) || (
+                     expressions[i].find('z') != std::string::npos && domain_dim < 3));
     }
-    FunctionFile("Generated_Functions.h", domainDim, expressions).write();
+    std::string const functionFileName = "generated/Generated_Function.h";
+    FunctionFile(functionFileName, domain_dim, expressions).Write();
 
-    int compilation = system("g++ ex_code.cpp Grid.cpp Integration.cpp Functions.cpp Point.cpp -o code_new.exe");
+    int compilation = system("g++ -I. ex_code.cpp lib/Grid.cpp lib/Integration.cpp lib/Functions.cpp lib/Point.cpp -o code_new.exe");
     if (compilation == 0) {
         system("code_new.exe run");
         system("pause");

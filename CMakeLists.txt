@@ -17,9 +17,9 @@ enable_testing()
 
 add_executable(run_tests
         test_main.cpp
-        Point.cpp Grid.cpp Functions.cpp Integration.cpp File.cpp)
+        lib/Point.cpp lib/Grid.cpp lib/Functions.cpp lib/Integration.cpp lib/File.cpp)
 target_link_libraries(run_tests PRIVATE GTest::gtest_main)
 
 include(GoogleTest)
 gtest_discover_tests(run_tests)
-add_executable(main_code code.cpp Point.cpp Grid.cpp Functions.cpp Integration.cpp File.cpp)
+add_executable(main_code code.cpp lib/Point.cpp lib/Grid.cpp lib/Functions.cpp lib/Integration.cpp lib/File.cpp)
