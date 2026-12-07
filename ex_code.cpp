@@ -4,8 +4,8 @@
 #include "lib/Functions.h"
 #include "lib/Integration.h"
 #include "lib/Point.h"
-#include "generated/Generated_Domains.h"
-#include "generated/Generated_Function.h"
+#include "Generated_Domains.h"
+#include "Generated_Function.h"
 
 
 

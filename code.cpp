@@ -23,8 +23,8 @@ T getInput(std::string text) {
 
 int main(int argc, char *argv[]) {
     int domain_dim = 0, func_dim = 0, domain_num = 0, domain_type = -1;
-    std::string const domainFileName = "generated/Generated_Domains.h";
-    DomainFile domfile(domainFileName);
+    std::string const domain_file_name = "Generated_Domains.h";
+    DomainFile domain_file(domain_file_name);
     do {
         domain_dim = getInput<int>("Quelle dimension du domaine souhaitez-vous utiliser ? (1, 2 ou 3) : ");
     } while ((domain_dim < 1) || (domain_dim > 3));
@@ -35,7 +35,7 @@ int main(int argc, char *argv[]) {
     } while (domain_num < 1);
     for (int k = 0; k < domain_num; ++k) {
         std::vector<double> bounds, center;
-        std::vector<size_t> N;
+        std::vector<size_t> n;
         if (domain_dim != 1) {
             do {
                 domain_type = getInput<int>(
@@ -64,9 +64,9 @@ int main(int argc, char *argv[]) {
                         "Entrez le nombre de subdivisions pour la dimension " + std::to_string(i + 1) +
                         " (doit etre pair) : ");
                 } while (num < 1 || num % 2 != 0);
-                N.push_back(num);
+                n.push_back(num);
             }
-            domfile.AddDomain(center, N, radius);
+            domain_file.AddDomain(center, n, radius);
         } else {
             for (int i = 0; i < domain_dim; ++i) {
                 double min = 1, max = 0;
@@ -86,17 +86,17 @@ int main(int argc, char *argv[]) {
                         "Entrez le nombre de subdivisions pour la dimension " + std::to_string(i + 1) +
                         " (doit etre pair) : ");
                 } while (num % 2 != 0 || num < 1);
-                N.push_back(num);
+                n.push_back(num);
                 num = 0;
             }
-            domfile.AddDomain(bounds, N);
+            domain_file.AddDomain(bounds, n);
         }
         bounds.clear();
         center.clear();
-        N.clear();
+        n.clear();
     }
-    domfile.Bottom();
-    domfile.Write();
+    domain_file.Bottom();
+    domain_file.Write();
     do {
         func_dim = getInput<int>("Quelle dimension souhaitez-vous pour l'espace d'arrivee de f (R^m) : ");
     } while (func_dim < 1 || func_dim > 3);
@@ -110,8 +110,8 @@ int main(int argc, char *argv[]) {
         } while ((expressions[i].find('y') != std::string::npos && domain_dim < 2) || (
                      expressions[i].find('z') != std::string::npos && domain_dim < 3));
     }
-    std::string const functionFileName = "generated/Generated_Function.h";
-    FunctionFile(functionFileName, domain_dim, expressions).Write();
+    std::string const function_file_name = "Generated_Function.h";
+    FunctionFile(function_file_name, domain_dim, expressions).Write();
 
     int compilation = system("g++ -I. ex_code.cpp lib/Grid.cpp lib/Integration.cpp lib/Functions.cpp lib/Point.cpp -o code_new.exe");
     if (compilation == 0) {
