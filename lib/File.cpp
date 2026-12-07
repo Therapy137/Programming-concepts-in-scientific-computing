@@ -1,10 +1,12 @@
 #include "File.h"
 
 #include <fstream>
+#include <filesystem>
 #include <string>
 #include <vector>
 
 void File::Write() {
+    std::filesystem::create_directories("generated");
     std::ofstream file(filename_);
     for (std::string i : content_) {
         file << i;
