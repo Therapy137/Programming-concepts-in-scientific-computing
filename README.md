@@ -15,9 +15,17 @@ The program can either be compiled with g++ or with CMake. With g++, the syntax 
 ```shell
 g++ code.cpp lib/File.cpp lib/Grid.cpp lib/Point.cpp lib/Functions.cpp lib/Integration.cpp -o main_code
 ```
-With CMake, the 
 
-à remplir
+To compile the tests with CMake, go in the main folder (where there is code.cpp, ...) and use:
+
+```shell
+cmake .
+```
+and then
+```shell
+make
+```
+This will create the executable `main_code` that you can then run.
 
 # 2. Typical program execution
 We want to integrate a function
@@ -67,7 +75,7 @@ If the domain is circular, we need:
 - If in 3D, the number of subdivisions in z
 
 We now need information on the function we want to integrate. The user gets asked the dimension of $f$, i.e. $m$. 
-For each dimension, the user gets asked to input a literal expresion of $f$. If in 2D or 3D, the user can respectively 
+For each dimension, the user gets asked to input a literal expression of $f$. If in 2D or 3D, the user can respectively 
 also use $y$ and $z$ in the expression. **The program cannot distinguish a valid expression from a wrong one. The only 
 error he sees is if there is a $y$ or $z$ and the dimension is respectively 1 or 2.**
 
@@ -99,7 +107,7 @@ With all this information, `code.cpp` creates two files, `Generated_Function,h` 
 files used to compile the code that will do the computation, `ex_code.cpp`. This uses a system call, which **requires the user
 to have `g++` as a command on his machine.** For this to work, the user must also make sure to be in the right working 
 directory, i.e. the directory above `/lib`. The program then performs the calculation using the three integration methods
-and displays the result of each integration method. It also summs all the integrals on each domain, which is useful for 
+and displays the result of each integration method. It also sums all the integrals on each domain, which is useful for 
 composite domains.
 
 # 3. List of features and tests
@@ -115,7 +123,13 @@ composite domains.
 
 ### Tests
 The tests can be found in `test_main.cpp`. It uses the `gtest` test suite. If it is not installed, the CMake file should
-automatically install it.
+automatically install it. If you have compiled the files with cmake, you can just run:
+
+```shell
+./run_tests
+```
+It contains the following tests:
+
 - 1D integrals within a certain tolerance
 - 2D integrals within a certain tolerance
 - 3D integrals within a certain tolerance
