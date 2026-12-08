@@ -6,7 +6,7 @@
 #include "Point.h"
 
 /**
- * @brief Grid est une classe qui définit un domaine "rectangulaire", qui correspond au produit
+ * @brief Classe qui définit un domaine "rectangulaire", qui correspond au produit
  * cartésien d'intervalles de R.
  *
  * Grid est défini comme un domaine avec une valeur minimale, une valeur maximale et un nombre
@@ -15,25 +15,27 @@
 
 class Grid {
 protected:
-    std::size_t nx_, ny_, nz_; ///< nombre de sous-divisions dans chaque dimension.
+    std::size_t nx_, ny_, nz_; ///< Nombre de sous-divisions dans chaque dimension
     double xmin_, xmax_, ymin_, ymax_, zmin_, zmax_; ///< Valeurs minimales / maximales dans chaque dimension
-    std::size_t dim_; ///< dimension du domaine, de 1 à 3
-    std::vector<Point> points_; ///< vecteur stockant les coordonnées de chaque point
+    std::size_t dim_; ///< Dimension du domaine, de 1 à 3
+    std::vector<Point> points_; ///< Vecteur stockant les coordonnées de chaque point
 
 public:
     /**
      *
-     * @param bounds bords des intervalles, par ex en 2D [0,20] X [-5, 10] : {0, 20, -5, 10}
-     * @param N nombre de sous-divisions par intervalle
+     * @param bounds Bords des intervalles, par ex en 2D [0,20] X [-5, 10] : {0, 20, -5, 10}
+     * @param N Nombre de sous-divisions par intervalle
      *
-     *Initialise un domaine de dimension de la longueur de @ref N et initialise la valeur min/max du domaine dans chaque dimension.
+     *@brief Initialise un domaine de dimension de la longueur de @ref N et initialise la valeur min/max du domaine dans chaque dimension.
      *Crée aussi la grille et crée le vecteur @ref points_ .
      */
     Grid(std::vector<double> bounds, std::vector<std::size_t> N);
-    /**
-     * @param p Point p
+    /**@brief Calcule le jacobien au point p
      *
-     * calcule le jacobien au point p, dans le cas d'une grille rectangulaire vaut juste 1
+     * @param p Point p
+     * @brief Jacobien au point p
+     *
+     * @return Calcule le jacobien au point p, vaut juste 1 dans le cas d'une grille rectangulaire.
      */
     virtual double Jacobian(const Point &p) const;
     virtual ~Grid() = default;
@@ -45,13 +47,13 @@ public:
     virtual void BuildGrid();
 
     /**
-     *@brief récupère les coordonnées d'un sommet de la grille
+     *@brief Récupère les coordonnées d'un sommet de la grille
      *
      * Ne nécessite pas de donner les 3 coordonnées si le domaine est en 1D ou 2D.
      *
-     * @param i coordonnée en x
-     * @param j coordonnée en y
-     * @param k coordonnée en z
+     * @param i Indice en x
+     * @param j Indice en y
+     * @param k Indice en z
      *
      * @return Le point de coordonnées (x_i, y_i, z_i)
      */
@@ -61,16 +63,16 @@ public:
      * @brief calcule le centre d'une cellule
      *
      * Le centre est obtenu en décalant le point d'un demi-intervalle (0.5 * h) par rapport au sommet inférieur
-     * @param i coordonnée en x
-     * @param j coordonnée en y
-     * @param k coordonnée en z
+     * @param i Indice en x
+     * @param j Indice en y
+     * @param k Indice en z
      * @return Le point au dessus de l'indice dans chaque dimension
      */
     virtual Point GetCellCenter(std::size_t i, std::size_t j, std::size_t k) const;
-    std::size_t GetNx() const; ///< retourne @ref nx_
-    std::size_t GetNy() const; ///< retourne @ref ny_
-    std::size_t GetNz() const; ///< retourne @ref nz_
-    std::size_t GetDimension() const; ///< retourne @ref dim_
+    std::size_t GetNx() const; ///< Retourne @ref nx_
+    std::size_t GetNy() const; ///< Retourne @ref ny_
+    std::size_t GetNz() const; ///< Retourne @ref nz_
+    std::size_t GetDimension() const; ///< Retourne @ref dim_
     /**
      *@brief Calcule la taille d'une cellule
      *
@@ -89,16 +91,17 @@ public:
  */
 class Circle : public Grid {
 private:
-    double radius_; ///< rayon du domaine
-    std::vector<double> center_; ///< centre du domaine
+    double radius_; ///< Rayon du domaine
+    std::vector<double> center_; ///< Centre du domaine
 
 public:
     /**
      * @brief Crée une Boule de centre @ref coords, de rayon @ref r et de sous-divisions @ref N
      *
      * Les points vont : dans la première dimension de 0 à @ref radius_, dans la deuxième de 0 à 2*pi. Dans le cas d'une
-     * 3ème dimension, ils vont de 0 à pi. Il s'agit donc d'une @ref Grid avec comme dimensions [0, r] X [0, 2pi] X [0, pi]
-     * @param coords coordonnées du centre
+     * 3ème dimension, ils vont de 0 à pi. Il s'agit donc d'une @ref Grid avec comme dimensions [0, r] X [0, 2pi] X [0, pi].
+     *
+     * @param coords Coordonnées du centre
      * @param N Nombre de sous-divisions dans chaque direction
      * @param r Rayon de la boule
      */
@@ -109,10 +112,10 @@ public:
      *
      * Le centre est obtenu en décalant le point d'un demi-intervalle (0.5 * h) par rapport au sommet inférieur
      *
-     * @param i coordonnée en x
-     * @param j coordonnée en y
-     * @param k coordonnée en z
-     * @return La coodonnée du milieu de la cellule
+     * @param i Indice en x
+     * @param j Indice en y
+     * @param k Indice en z
+     * @return La coordonnée du milieu de la cellule
      */
     Point GetCellCenter(std::size_t i, std::size_t j, std::size_t k) const override;
 
@@ -121,10 +124,10 @@ public:
      * En 2D, le jacobien vaut r et en 3D il vaut r^2 sin(theta)
      *
      * @param p Point p
-     * @return la valeur du jacobien au point p
+     * @return La valeur du jacobien au point p
      */
     double Jacobian(const Point &p) const override;
-    void BuildGrid() override; ///< construit la grille comme décrit dans le constructeur #Circle
+    void BuildGrid() override; ///< Construit la grille comme décrit dans le constructeur #Circle
 };
 
 

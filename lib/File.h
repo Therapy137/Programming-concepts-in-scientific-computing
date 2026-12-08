@@ -1,4 +1,3 @@
-
 #ifndef MYPROJECT_FILE_H
 #define MYPROJECT_FILE_H
 #include <vector>
@@ -9,7 +8,7 @@
      *
      * Utile pour que l'utilisateur puisse simplement
      * entrer l'expression de la fonction dans
-     * l'invite de commande
+     * l'invite de commande ainsi que pour utiliser plusieurs domaines
      */
 class File {
 protected:
@@ -18,12 +17,13 @@ protected:
 
 public:
     /**
-     * Écrit le contenu de @ref content_ dans le fichier portant le nom @ref filename_ .
+     * @brief Écrit le contenu de @ref content_ dans le fichier portant le nom @ref filename_ .
      */
     void Write();
 
-    File(const std::string&);
+    File(const std::string &);
 };
+
 /**
      * @brief Correspond à un @ref File pour les domaines.
      *
@@ -33,27 +33,35 @@ public:
 class DomainFile : public File {
 public:
     DomainFile(const std::string &fname); ///< Initialise le contenu avec le début du fichier
-    void AddDomain(std::vector<double> &center, std::vector<size_t> &N, double &r);///< Ajoute une ligne pour un domaine @ref Circle
+    void AddDomain(std::vector<double> &center, std::vector<size_t> &N, double &r);
+
+    ///< Ajoute une ligne pour un domaine @ref Circle
     void AddDomain(std::vector<double> &bounds, std::vector<size_t> &N); ///< Ajoute une ligne pour un domaine @ref Grid
-    void Bottom(); ///< Fin du fichier
+    /**
+     * @brief Fin du fichier
+     *
+     * Sert à ajouter le #endif, étant donné qu'il peut y avoir un certain nombre de domaines qu'on ne connaît pas à l'avance.
+     */
+    void Bottom();
 };
+
 /**
-     * @brief Classe pour un fichier de fonction
+     * @brief Correspond à un @ref File pour les fonctions.
      */
 class FunctionFile : public File {
 private:
-    size_t m_; ///< dimension de la fonction, f : R^m -> R^m
+    size_t m_; ///< Dimension de la fonction, f : R^m -> R^m
 
 public:
     /**
-     *  @param expres
-     *  @param domDim
+     *  @param expres Expression de la fonction sous forme de string
+     *  @param dom_dim Dimension du domaine
      *
      *  @brief Crée le contenu du fichier pour la fonction
      *
      *  Ici, @ref expres est l'expression de la fonction
      *  et @ref domDim la dimension du domaine
      */
-    FunctionFile(std::string const &fname, int &domDim, std::vector<std::string> &expres);
+    FunctionFile(std::string const &fname, int &dom_dim, std::vector<std::string> &expres);
 };
 #endif //MYPROJECT_FILE_H

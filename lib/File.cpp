@@ -28,7 +28,7 @@ DomainFile::DomainFile(const std::string &fname) : File(fname) {
     content_.emplace_back("std::vector<std::unique_ptr<Grid>> grids; \n");
 }
 
-FunctionFile::FunctionFile(std::string const &fname, int &domDim, std::vector<std::string> &expres) : File(fname),
+FunctionFile::FunctionFile(std::string const &fname, int &dom_dim, std::vector<std::string> &expres) : File(fname),
     m_(expres.size()) {
     content_.emplace_back("#ifndef PCSC_GENERATED_FUNCTIONS_H_\n");
     content_.emplace_back("#define PCSC_GENERATED_FUNCTIONS_H_\n\n");
@@ -36,7 +36,7 @@ FunctionFile::FunctionFile(std::string const &fname, int &domDim, std::vector<st
     content_.emplace_back("#include \"lib/Point.h\"\n");
     content_.emplace_back("#include <cmath>\n\n");
     content_.emplace_back("inline Functions f([](const Point& p) {\n");
-    for (int j = 0; j < domDim; ++j) {
+    for (int j = 0; j < dom_dim; ++j) {
         char variable = 'x' + j;
         std::string s(1, variable);
         content_.emplace_back("    double " + s + " = p[" + std::to_string(j) + "];\n");

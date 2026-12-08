@@ -7,8 +7,10 @@
 #include "Generated_Domains.h"
 #include "Generated_Function.h"
 
-/**
+/**@file ex_code.cpp
  * @brief calcule les intégrales avec les valeurs entrées par l'utilisateur
+ *
+ * Les intégrales sont évaluées par les trois méthodes.
  */
 int main(int argc, char *argv[]) {
     if (argc > 1 && std::string(argv[1]) == "run") {

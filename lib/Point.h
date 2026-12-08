@@ -12,31 +12,36 @@
  */
 class Point {
 private:
-    std::vector<double> p_; ///< valeurs du point
+    std::vector<double> p_; ///< Valeurs du point
 public:
-    double operator[](std::size_t i) const; ///< accès à l'élément d'incice i
-    Point(std::initializer_list<double> values);
-    /**@brief permet d'additionner deux vecteurs
+    double operator[](std::size_t i) const; ///< Accès à l'élément d'incice i
+    /** @brief Initialise le vecteur
      *
-     * @param other autre point
-     * @return la somme des deux points
+     * @param values Vecteur de valeurs {x,y,z}
+     * @return Valeur à cet indice
+     */
+    Point(std::initializer_list<double> values);
+    /**@brief Permet d'additionner deux vecteurs
+     *
+     * @param other Autre #Point
+     * @return Somme des deux points, terme par terme
      */
     Point operator+(const Point &other) const;
 
-    /**@brief permet la soustraction entre deux vecteurs
+    /**@brief Permet la soustraction entre deux vecteurs
      *
-     * @param other autre point
-     * @return la différence entre chaque coordonnée
+     * @param other Autre point
+     * @return Différence entre chaque terme
      */
     Point operator-(const Point &other) const;
 
-    /**@brief multiplie chaque valeur par un scalaire
+    /**@brief Multiplie chaque valeur par un scalaire
      *
-     * @param scalar valeur a multiplier
-     * @return p*scalar
+     * @param scalar Valeur a multiplier
+     * @return P*scalar
      */
     Point operator*(double scalar) const;
-    std::size_t Dimension() const; ///< retourne la dimension du point
+    std::size_t Dimension() const; ///< Retourne la dimension du point
 };
 std::ostream& operator<<(std::ostream &os, const Point &pt);
 #endif //PCSC_POINT_H_
