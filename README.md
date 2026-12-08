@@ -27,6 +27,12 @@ make
 ```
 This will create the executable `main_code` that you can then run.
 
+To see the documentation with Doxygen, simply go in the same folder as for cmake and use:
+```shell
+doxygen Doxyfile
+```
+The inline documentation is in the folder `docs/html/index.html`.
+
 # 2. Typical program execution
 We want to integrate a function
 
