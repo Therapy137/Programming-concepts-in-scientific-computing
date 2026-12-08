@@ -127,10 +127,20 @@ int main(int argc, char *argv[]) {
     std::string const function_file_name = "Generated_Function.h";
     FunctionFile(function_file_name, domain_dim, expressions).Write();
 
-    int compilation = system("g++ -I. ex_code.cpp lib/Grid.cpp lib/Integration.cpp lib/Functions.cpp lib/Point.cpp -o code_new.exe");
+#if defined(_WIN32)
+    int compilation = system(
+        "g++ -I. ex_code.cpp lib/Grid.cpp lib/Integration.cpp lib/Functions.cpp lib/Point.cpp -o code_new.exe");
     if (compilation == 0) {
         system("code_new.exe run");
         system("pause");
     }
+#elif defined(__linux__)
+    int compilation = system(
+        "g++ -I. ex_code.cpp lib/Grid.cpp lib/Integration.cpp lib/Functions.cpp lib/Point.cpp -o code_new");
+    if (compilation == 0) {
+        system("./code_new run");
+    }
+#endif
+
     return 0;
 }
