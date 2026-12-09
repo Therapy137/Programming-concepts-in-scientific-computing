@@ -89,7 +89,7 @@ int main(int argc, char *argv[]) {
                         "Entrez la valeur min pour la dimension " + std::to_string(i + 1) + " (max > min) : ");
                     max = GetInput<double>(
                         "Entrez la valeur max pour la dimension " + std::to_string(i + 1) + " (max > min) : ");
-                } while (min >= max);
+                } while (min > max);
                 bounds.push_back(min);
                 bounds.push_back(max);
             }
