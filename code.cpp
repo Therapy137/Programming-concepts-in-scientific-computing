@@ -118,9 +118,9 @@ int main(int argc, char *argv[]) {
     std::vector<std::string> expressions(func_dim);
     for (int i = 0; i < func_dim; ++i) {
         do {
-            expressions[i] = GetInput<std::string>(
-                "Entrez les expressions des fonctions f_i en utilisant la syntaxe C++, par exemple exp(-x*x)*cos(y) + z :\nf"
-                + std::to_string(i + 1) + " : ");
+            std::cout << "Entrez les expressions des fonctions f_i en utilisant la syntaxe C++, par exemple exp(-x*x)*cos(y) + z :\nf"
+                + std::to_string(i + 1) + " : ";
+            std::getline(std::cin, expressions[i]);
         } while ((expressions[i].find('y') != std::string::npos && domain_dim < 2) || (
                      expressions[i].find('z') != std::string::npos && domain_dim < 3));
     }
