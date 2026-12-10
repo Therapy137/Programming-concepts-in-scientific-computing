@@ -142,21 +142,28 @@ It contains the following tests:
 - Integrals on circular domain
 - Integrals on spherical domain
 - Jacobian tests in 2D and 3D
-- ajouter des tests ?
 
 # 4. TODOs and perspectives
 
 ### TODOs
 - Fix the integration if there is a singularity but the integral still converges
 - Change the way Grid works, i.e. store cells
--
+- Use a more convenient way to input domains and functions
 
 ### Perspectives
 - The program can only integrate on circular and rectangular domains, it would be nice if it could integrate on any type of
 domain.
 - Integrate in higher dimensions
 - Integrate functions with no closed form
+- Graphical interface
 
 # 5. Statement on the use of LLM
 
-a remplir
+LLMs have been used to find ways of computing the different integral types, especially in 2D and 3D, 
+as this is not in the scope of this course. It gave us the idea to use the jacobian to use different domains.
+It also gave us the idea to create a 2nd file to be able to parse user input for the integrand.
+It has not been used to make the structure, which has been made
+before the start of the coding. LLMs have also been used to generate tests for the integrals, since there are a lot
+of different configurations to test. The part of the CMake file to use gtest has been made with AI.
+
+The LLMs used are deepseek and ChatGPT.
