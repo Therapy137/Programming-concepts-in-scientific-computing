@@ -23,3 +23,15 @@ target_link_libraries(run_tests PRIVATE GTest::gtest_main)
 include(GoogleTest)
 gtest_discover_tests(run_tests)
 add_executable(main_code code.cpp lib/Point.cpp lib/Grid.cpp lib/Functions.cpp lib/Integration.cpp lib/File.cpp)
+
+find_package(Doxygen)
+if(DOXYGEN_FOUND)
+    add_custom_target(doc ALL
+            COMMAND ${DOXYGEN_EXECUTABLE} ${CMAKE_CURRENT_SOURCE_DIR}/Doxyfile
+            WORKING_DIRECTORY ${CMAKE_CURRENT_SOURCE_DIR}
+            COMMENT "Generating API documentation with Doxygen"
+            VERBATIM
+    )
+else()
+    message(WARNING "Doxygen not found; documentation will not be generated.")
+endif()
