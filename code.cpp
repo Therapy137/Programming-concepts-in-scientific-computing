@@ -40,7 +40,7 @@ int main(int argc, char *argv[]) {
     std::string const domain_file_name = "Generated_Domains.h";
     DomainFile domain_file(domain_file_name);
     do {
-        domain_dim = GetInput<int>("Quelle dimension du domaine souhaitez-vous utiliser ? (1, 2 ou 3) : ");
+        domain_dim = GetInput<int>("Quelle dimension du domaine souhaitez-vous utiliser i.e n ? (1, 2 ou 3) : ");
     } while ((domain_dim < 1) || (domain_dim > 3));
 
 
@@ -112,7 +112,7 @@ int main(int argc, char *argv[]) {
     domain_file.Bottom();
     domain_file.Write();
     do {
-        func_dim = GetInput<int>("Quelle dimension souhaitez-vous pour l'espace d'arrivee de f (R^m) : ");
+        func_dim = GetInput<int>("Quelle dimension souhaitez-vous pour l'espace d'arrivee de f, i.e la valeur m : ");
     } while (func_dim < 1 || func_dim > 3);
 
     std::vector<std::string> expressions(func_dim);
