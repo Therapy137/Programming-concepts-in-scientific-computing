@@ -37,7 +37,7 @@ The inline documentation is in the folder `docs/html/index.html`.
 We want to integrate a function
 
 $$
-    f : \mathbb{R}^n \rightarrow \mathbb{R}^m \quad n = 1,2,3 \quad m \in \mathbb{R}
+    f : \mathbb{R}^n \rightarrow \mathbb{R}^m \quad n = 1,2,3 \quad m \in \mathbb{N}
 $$
 
 The program integrates the function over a finite disjoint union of multiple domains.
@@ -49,14 +49,14 @@ For all domains, the program prompts the user for the following parameters, whic
 
 #### Rectangular grid
 
-- **1D**: the interval $[x_1, x_2]$ and the number of subdivisions $N_x$.
-- **2D**: the intervals $[x_1, x_2]$, $[y_1, y_2]$ and the numbers of subdivisions $N_x$ and $N_y$.
-- **3D**: the intervals $[x_1, x_2]$, $[y_1, y_2]$, $[z_1, z_2]$ and the numbers of subdivisions $N_x$, $N_y$, $N_z$.
+- **1D**: The interval $[x_1, x_2]$ and the number of subdivisions $N_x$.
+- **2D**: The intervals $[x_1, x_2]$, $[y_1, y_2]$ and the numbers of subdivisions $N_x$ , $N_y$.
+- **3D**: The intervals $[x_1, x_2]$, $[y_1, y_2]$, $[z_1, z_2]$ and the numbers of subdivisions $N_x$ , $N_y$ , $N_z$.
 
 #### Spherical grid
 
-- **2D**: the coordinates of the center $(C_x, C_y)$, the radius $R$ and the numbers of subdivisions $N_x$, $N_y$.
-- **3D**: the coordinates of the center $(C_x, C_y, C_z)$, the radius $R$ and the numbers of subdivisions $N_x$, $N_y$, $N_z$.
+- **2D**: The coordinates of the center $(C_x, C_y)$, the radius $R$ and the numbers of subdivisions $N_x$ , $N_y$.
+- **3D**: The coordinates of the center $(C_x, C_y, C_z)$, the radius $R$ and the numbers of subdivisions $N_x$ , $N_y$ , $N_z$.
 
 
 We now need information on the function we want to integrate. The user gets asked the dimension of $f$, i.e. $m$. 
@@ -79,20 +79,6 @@ f_1 = cos(x\*y)+2\*x\*y+4\*z / exp(x) \\
 f_2 = exp(-x\*x-y\*y-z\*z)
 \end{pmatrix}
 $$
-
-````c++
-f1 = x*x+2*x+4/exp(x)
-f2 = x+5
-````
-In 3D, the user can input for example:
-
-$$
-f(x,y,z) = \frac{1}{\sqrt{x^2+y^2+z^2}}
-$$
-
-````c++
-f1 = 1/sqrt(x*x+y*y+z*z)
-````
 
 With all this information, `code.cpp` creates two files, `Generated_Function,h` and `Generated_Domains.h` which are header
 files used to compile the code that will do the computation, `ex_code.cpp`. This uses a system call, which **requires the user
