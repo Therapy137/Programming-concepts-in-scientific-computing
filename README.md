@@ -5,7 +5,7 @@ The goal of this program is to calculate multidimensional integrals with differe
 or Cavalieri-Simpson.
 
 $$
-\int_\Omega \vec{f}(x_1, ... x_n) dx_1 ... dx_n \qquad \vec{f} \in \mathbb{R^m}
+\int_\Omega \vec{f}(x_1, ... x_n) dx_1 ... dx_n \qquad \vec{f}(x_1, ... x_n) \in \mathbb{R^m}
 $$
 
 Where $n$ can be different than $m$.
@@ -23,9 +23,7 @@ cmake .
 make
 ```
 
-This will create the executable `main_code` that you can then run.
-
-To see the documentation with Doxygen, simply go in the same folder as for cmake and use:
+This will create the executable `main_code` that you can then run. To see the documentation with Doxygen, simply go in the same folder as for cmake and use:
 ```shell
 doxygen Doxyfile
 ```
