@@ -75,8 +75,8 @@ f_2(x,y,z)
 cos(xy)+2xy+\frac{4z}{e^{x}} \\
 exp(-x^2-y^2-z^2)
 \end{pmatrix} \quad \text{With the requested C++ syntax} \begin{pmatrix}
-cos(x*y)+2x*y+\frac{4*z}{exp(x)} \\
-exp(-x*x-y*y-z*z)
+cos(x*y)+2x*y+4*z / exp(x) \\
+exp(-x\*x-y\*y-z*z)
 \end{pmatrix}
 $$
 
