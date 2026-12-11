@@ -46,19 +46,15 @@ Two types of domains have been implemented: rectangular and spherical.
 First, the program prompts the user for the domain dimension $n=1,2,3$ and the number $K \geq 1$ of domains in the union $\bigcup_{i=1}^K D_i$,
 where each $D_i$ is either a rectangular or a spherical domain. Note that the spherical case is available only for $n=2$ or $n=3$.
 
-$$
-[x_1, x_2] \times [y_1, y_2] \times [z_1, z_2]
-$$
-
 
 The case of a rectangular grid :
-    1D : $[x_1 , x_2]$ and the number of subdivision $N_x$
-    2D : $[x_1 , x_2]$ , $[y_1 , y_2]$ and the numbers of subdivisions $N_x$ and $N_y$
-    3D : $[x_1 , x_2]$  , $[y_1 , y_2]$ , $[z_1 , z_2]$ and the numbers of subdivisions $N_x$ , $N_y$ , $N_z$
+    -1D : $[x_1 , x_2]$ and the number of subdivision $N_x$
+    -2D : $[x_1 , x_2]$ , $[y_1 , y_2]$ and the numbers of subdivisions $N_x$ and $N_y$
+    -3D : $[x_1 , x_2]$  , $[y_1 , y_2]$ , $[z_1 , z_2]$ and the numbers of subdivisions $N_x$ , $N_y$ , $N_z$
 
 The case of a spherical grid : 
-    2D : The coordinate of the center $(C_x, C_y)$, the radius R and the numbers of subdivisions N_x , N_x
-    3D : The coordinate of the center $(C_x, C_y, C_z)$, the radius R and the numbers of subvisions $N_x$ , $N_y$ , $N_z$
+    -2D : The coordinate of the center $(C_x, C_y)$, the radius R and the numbers of subdivisions N_x , N_x
+    -3D : The coordinate of the center $(C_x, C_y, C_z)$, the radius R and the numbers of subvisions $N_x$ , $N_y$ , $N_z$
 
 
 We now need information on the function we want to integrate. The user gets asked the dimension of $f$, i.e. $m$. 
