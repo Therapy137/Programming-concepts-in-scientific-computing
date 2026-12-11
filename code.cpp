@@ -40,7 +40,8 @@ int main(int argc, char *argv[]) {
     std::string const domain_file_name = "Generated_Domains.h";
     DomainFile domain_file(domain_file_name);
     do {
-        domain_dim = GetInput<int>("Quelle dimension du domaine souhaitez-vous utiliser ( i.e la valeur de n ) ? (1, 2 ou 3) : ");
+        domain_dim = GetInput<int>(
+            "Quelle dimension du domaine souhaitez-vous utiliser ( i.e la valeur de n ) ? (1, 2 ou 3) : ");
     } while ((domain_dim < 1) || (domain_dim > 3));
 
 
@@ -64,7 +65,9 @@ int main(int argc, char *argv[]) {
             double radius;
             for (int i = 0; i < domain_dim; ++i) {
                 double x;
-                x = GetInput<double>("Entrez la coordonee du centre de la sphere/boule pour la dimension " + std::to_string(i + 1) + ": ");
+                x = GetInput<double>(
+                    "Entrez la coordonee du centre de la sphere/boule pour la dimension " + std::to_string(i + 1) +
+                    ": ");
                 center.push_back(x);
             }
 
@@ -112,17 +115,16 @@ int main(int argc, char *argv[]) {
     domain_file.Bottom();
     domain_file.Write();
     do {
-        func_dim = GetInput<int>("Quelle dimension souhaitez-vous pour l'espace d'arrivee de f ( i.e la valeur de m ) : ");
+        func_dim = GetInput<int>(
+            "Quelle dimension souhaitez-vous pour l'espace d'arrivee de f ( i.e la valeur de m ) : ");
     } while (func_dim < 1 || func_dim > 3);
 
     std::vector<std::string> expressions(func_dim);
     for (int i = 0; i < func_dim; ++i) {
-        do {
-            std::cout << "Entrez les expressions des fonctions f_i en utilisant la syntaxe C++, par exemple exp(-x*x)*cos(y) + z :\nf"
+        std::cout <<
+                "Entrez les expressions des fonctions f_i en utilisant la syntaxe C++, par exemple exp(-x*x)*cos(y) + z :\nf"
                 + std::to_string(i + 1) + " : ";
-            std::getline(std::cin, expressions[i]);
-        } while ((expressions[i].find('y') != std::string::npos && domain_dim < 2) || (
-                     expressions[i].find('z') != std::string::npos && domain_dim < 3));
+        std::getline(std::cin, expressions[i]);
     }
     std::string const function_file_name = "Generated_Function.h";
     FunctionFile(function_file_name, domain_dim, expressions).Write();
@@ -133,12 +135,14 @@ int main(int argc, char *argv[]) {
     if (compilation == 0) {
         system("code_new.exe run");
         system("pause");
+        system("del code_new.exe");
     }
 #elif defined(__linux__)
     int compilation = system(
         "g++ -I. ex_code.cpp lib/Grid.cpp lib/Integration.cpp lib/Functions.cpp lib/Point.cpp -o code_new");
     if (compilation == 0) {
         system("./code_new run");
+        system("rm code_new");
     }
 #endif
 
