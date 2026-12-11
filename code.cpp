@@ -64,7 +64,9 @@ int main(int argc, char *argv[]) {
             double radius;
             for (int i = 0; i < domain_dim; ++i) {
                 double x;
-                x = GetInput<double>("Please specify the coordinates of the center of the sphere/ball for the dimension " + std::to_string(i + 1) + " : ");
+                x = GetInput<double>(
+                    "Please specify the coordinates of the center of the sphere/ball for the dimension " +
+                    std::to_string(i + 1) + " : ");
                 center.push_back(x);
             }
 
@@ -75,7 +77,8 @@ int main(int argc, char *argv[]) {
                 int num;
                 do {
                     num = GetInput<int>(
-                        "Please enter an even number of subdivisions for the dimension " + std::to_string(i + 1) + " : ");
+                        "Please enter an even number of subdivisions for the dimension " + std::to_string(i + 1) +
+                        " : ");
                 } while (num < 1 || num % 2 != 0);
                 n.push_back(num);
             }
@@ -85,9 +88,11 @@ int main(int argc, char *argv[]) {
                 double min = 1, max = 0;
                 do {
                     min = GetInput<double>(
-                        "Please enter the minimum value for the dimension " + std::to_string(i + 1) + " (max > min) : ");
+                        "Please enter the minimum value for the dimension " + std::to_string(i + 1) +
+                        " (max > min) : ");
                     max = GetInput<double>(
-                        "Please enter the maximum value for the dimension " + std::to_string(i + 1) + " (max > min) : ");
+                        "Please enter the maximum value for the dimension " + std::to_string(i + 1) +
+                        " (max > min) : ");
                 } while (min > max);
                 bounds.push_back(min);
                 bounds.push_back(max);
@@ -96,7 +101,8 @@ int main(int argc, char *argv[]) {
                 int num;
                 do {
                     num = GetInput<int>(
-                        "Please enter an even number of subdivisions for the dimension " + std::to_string(i + 1) + " : ");
+                        "Please enter an even number of subdivisions for the dimension " + std::to_string(i + 1) +
+                        " : ");
                 } while (num < 1 || num % 2 != 0);
                 n.push_back(num);
                 num = 0;
@@ -115,12 +121,9 @@ int main(int argc, char *argv[]) {
 
     std::vector<std::string> expressions(func_dim);
     for (int i = 0; i < func_dim; ++i) {
-        do {
-            std::cout << "Enter the expressions for the components f_i in C++ syntax, e.g. exp(-x*x)*cos(y) + z :\nf"
+        std::cout << "Enter the expressions for the components f_i in C++ syntax, e.g. exp(-x*x)*cos(y) + z :\nf"
                 + std::to_string(i + 1) + " : ";
-            std::getline(std::cin, expressions[i]);
-        } while ((expressions[i].find('y') != std::string::npos && domain_dim < 2) || (
-                     expressions[i].find('z') != std::string::npos && domain_dim < 3));
+        std::getline(std::cin, expressions[i]);
     }
     std::string const function_file_name = "Generated_Function.h";
     FunctionFile(function_file_name, domain_dim, expressions).Write();
@@ -131,12 +134,14 @@ int main(int argc, char *argv[]) {
     if (compilation == 0) {
         system("code_new.exe run");
         system("pause");
+        system("del code_new.exe");
     }
 #elif defined(__linux__)
     int compilation = system(
         "g++ -I. ex_code.cpp lib/Grid.cpp lib/Integration.cpp lib/Functions.cpp lib/Point.cpp -o code_new");
     if (compilation == 0) {
         system("./code_new run");
+        system("rm code_new");
     }
 #endif
 
