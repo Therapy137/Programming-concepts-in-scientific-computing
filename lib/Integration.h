@@ -5,17 +5,17 @@
 #include "Functions.h"
 
 /**
- * @brief Classe virtuelle qui permet de définir des fonctions / valeurs communes aux types d'intégrations
+ * @brief Virtual class used to define functions / values common to all integration types
  */
 class Integration {
 protected:
-    const Grid &grid_; ///< Domaine d'intégration
-    const Functions &func_; ///< Intégrande
+    const Grid &grid_; ///< Integration domain
+    const Functions &func_; ///< Integrand
 public:
-    /**@brief Initialise @ref grid_ et @ref func_
+    /**@brief Initializes @ref grid_ and @ref func_
      *
-     * @param g Domaine #Grid
-     * @param f Fonction à intégrer #Functions
+     * @param g Domain #Grid
+     * @param f Function to integrate #Functions
      */
     Integration(const Grid &g, const Functions &f);
     virtual ~Integration() = default;
@@ -23,51 +23,51 @@ public:
 };
 
 /**
- * @brief Classe qui permet l'intégration avec la méthode Midpoint
+ * @brief Class that performs integration using the Midpoint method
  */
 class Midpoint : public Integration {
 public:
     using Integration::Integration;
 
-    /**@brief Calcul de l'intégrale
+    /**@brief Computation of the integral
      *
-     *Évalue la fonction au centre de chaque cellule et multiplie par le jacobien à chaque point. Finalement,
-     *multiplie par la mesure de la cellule.
+     * Evaluates the function at the center of each cell and multiplies by the Jacobian at each point. Finally,
+     * multiplies by the cell measure.
      *
-     * @return Intégrale de @ref func_ sur le domaine @ref grid_ sous forme de @ref Point
+     * @return Integral of @ref func_ over the domain @ref grid_ as a @ref Point
      */
     Point Integrate() const override;
 };
 /**
- * @brief Classe qui permet l'intégration avec la méthode Trapezoidal
+ * @brief Class that performs integration using the Trapezoidal method
  */
 class Trapezoidal : public Integration {
 public:
     using Integration::Integration;
 
-    /**@brief Calcul de l'intégrale
+    /**@brief Computation of the integral
      *
-     * En 1D, il s'agit de la valeur moyenne des extrémités de chaque cellule.
-     * En 2D et 3D, évalue la fonction à chaque sommet de cellule et multiplie par le jacobien @ref Grid::Jacobian. Il y a donc
-     * 4 évaluations en 2D et 8 en 3D. Multiplie ensuite la somme par la taille de chaque cellule.
-     * @return Intégrale de @ref func_ sur le domaine @ref grid_ sous forme de @ref Point
+     * In 1D, this is the average value of the endpoints of each cell.
+     * En 2D and 3D, evaluates the function at each cell vertex and multiplies by the Jacobian @ref Grid::Jacobian. There are thus
+     * 4 evaluations in 2D and 8 in 3D. Then multiplies the sum by the size of each cell.
+     * @return Integral of @ref func_ over the domain @ref grid_ as a @ref Point
      */
     Point Integrate() const override;
 };
 /**
- * @brief classe qui permet l'intégration avec la méthode de Cavalieri-Simpson
+ * @brief Class that performs integration using Simpson's rule (Cavalieri-Simpson method)
  */
 class Simpson : public Integration {
 public:
     using Integration::Integration;
 
-    /**@brief Calcul de l'intégrale
+    /**@brief Computation of the integral
      *
-     * Utilise la règle de Simpson composite (1-4-2-4-...-1) dans chaque dimension, avec en poids
-     * pour chaque point sa position dans la grille. Si le point est au bord du domaine le poids vaut 1, si il est pair il vaut 4 sinon 2.
-     * Multiplie aussi par le jacobien #Grid::Jacobian puis par la taille de chaque cellule, divisée par un facteur en dépendant de la dimension (3 en 1D, 9 en 2D et 27 en 3D).
+     * Uses the composite Simpson's rule (1-4-2-4-...-1) in each dimension, weighting
+     * each point according to its position in the grid. If the point is on the domain boundary the weight is 1, if it is even it is 4, otherwise 2.
+     * Also multiplies by the Jacobian #Grid::Jacobian and then by the size of each cell, divided by a dimension-dependent factor (3 in 1D, 9 in 2D, and 27 in 3D).
      *
-     * @return Intégrale de @ref func_ sur le domaine @ref grid_ sous forme de @ref Point
+     * @return Integral of @ref func_ over the domain @ref grid_ as a @ref Point
      */
     Point Integrate() const override;
 };

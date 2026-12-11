@@ -4,20 +4,20 @@
 #include <string>
 
 /**
-     * @brief Cette classe sert a créer les fichiers nécessaires
+     * @brief This class is used to create the necessary files
      *
-     * Utile pour que l'utilisateur puisse simplement
-     * entrer l'expression de la fonction dans
-     * l'invite de commande ainsi que pour utiliser plusieurs domaines
+     * Useful so that the user can simply
+     * enter the function expression in
+     * the command prompt as well as use multiple domains
      */
 class File {
 protected:
-    std::string filename_; ///< Nom du fichier
-    std::vector<std::string> content_; ///< Contenu du fichier
+    std::string filename_; ///< Name of the file
+    std::vector<std::string> content_; ///< Content of the file
 
 public:
     /**
-     * @brief Écrit le contenu de @ref content_ dans le fichier portant le nom @ref filename_ .
+     * @brief Writes the content of @ref content_ into the file named @ref filename_ .
      */
     void Write();
 
@@ -25,42 +25,42 @@ public:
 };
 
 /**
-     * @brief Correspond à un @ref File pour les domaines.
+     * @brief Corresponds to a @ref File for domains.
      *
-     * Il peut y avoir plusieurs domaines, mais une seule fonction,
-     * d'où l'utilité de faire deux classes distinctes.
+     * There can be multiple domains, but only one function,
+     * hence the usefulness of having two separate classes.
      */
 class DomainFile : public File {
 public:
-    DomainFile(const std::string &fname); ///< Initialise le contenu avec le début du fichier
+    DomainFile(const std::string &fname); ///< Initializes the content with the beginning of the file
     void AddDomain(std::vector<double> &center, std::vector<size_t> &N, double &r);
 
-    ///< Ajoute une ligne pour un domaine @ref Circle
-    void AddDomain(std::vector<double> &bounds, std::vector<size_t> &N); ///< Ajoute une ligne pour un domaine @ref Grid
+    ///< Adds a line for a @ref Circle domain
+    void AddDomain(std::vector<double> &bounds, std::vector<size_t> &N); ///< Adds a line for a @ref Grid domain
     /**
-     * @brief Fin du fichier
+     * @brief End of the file
      *
-     * Sert à ajouter le #endif, étant donné qu'il peut y avoir un certain nombre de domaines qu'on ne connaît pas à l'avance.
+     * Used to add the #endif, given that there may be an arbitrary number of domains not known in advance.
      */
     void Bottom();
 };
 
 /**
-     * @brief Correspond à un @ref File pour les fonctions.
+     * @brief Corresponds to a @ref File for functions.
      */
 class FunctionFile : public File {
 private:
-    size_t m_; ///< Dimension de la fonction, f : R^m -> R^m
+    size_t m_; ///< Dimension of the function, f : R^m -> R^m
 
 public:
     /**
-     *  @param expres Expression de la fonction sous forme de string
-     *  @param dom_dim Dimension du domaine
+     *  @param expres Function expression as a string
+     *  @param dom_dim Domain dimension
      *
-     *  @brief Crée le contenu du fichier pour la fonction
+     *  @brief Creates the file content for the function
      *
-     *  Ici, @ref expres est l'expression de la fonction
-     *  et @ref domDim la dimension du domaine
+     *  Here, @ref expres is the function expression
+     *  and @ref domDim is the domain dimension
      */
     FunctionFile(std::string const &fname, int &dom_dim, std::vector<std::string> &expres);
 };

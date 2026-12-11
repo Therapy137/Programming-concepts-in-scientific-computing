@@ -4,17 +4,17 @@
 #include <functional>
 
 /**
- * @brief Correspond à une fonction f : R^m -> R^m.
+ * @brief Corresponds to a function f : R^m -> R^m.
  */
 class Functions {
 protected:
-    std::function<Point(const Point &)> f; ///< Fonction (souvent lambda) qui définit l'expresssion de la fonction
+    std::function<Point(const Point &)> f; ///< Function (often a lambda) that defines the expression of the function
 public:
-    Functions(std::function<Point(const Point &)> func); ///< Constructeur avec une fonction en argument
+    Functions(std::function<Point(const Point &)> func); ///< Constructor taking a function as an argument
     /**
-     * @brief Évalue la fonction en un point p dans R^m.
+     * @brief Evaluates the function at a point p in R^m.
      *
-     * @return f(p) sous forme de #Point
+     * @return f(p) as a #Point
      */
     Point evaluate(const Point &p) const;
 };
