@@ -103,7 +103,7 @@ public:
      *
      * @param coords Coordonnées du centre
      * @param N Nombre de sous-divisions dans chaque direction
-     * @param r Rayon de la boule
+     * @param r Rayon de la boule / disque
      */
     Circle(std::vector<double> coords, std::vector<size_t> N, double r);
 
