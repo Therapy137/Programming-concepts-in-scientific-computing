@@ -5,7 +5,7 @@ The goal of this program is to calculate multidimensional integrals with differe
 or Cavalieri-Simpson.
 
 $$
-\int_\Omega f(x_1, ... x_m) dx_1 ... dx_n
+\int_\Omega \vec{f}(x_1, ... x_n) dx_1 ... dx_n
 $$
 
 Where $n$ can be different than $m$.
