@@ -64,7 +64,7 @@ For each dimension, the user gets asked to input a literal expression of $f$. If
 also use $y$ and $z$ in the expression. **The program cannot distinguish a valid expression from a wrong one. The only 
 error he sees is if there is a $y$ or $z$ and the dimension is respectively 1 or 2.**
 
-The input follows the classic C++ syntax, for example:
+The input follows the classic C++ syntax, for example, in the case of $n=3$ and $m=2$ : 
 
 $$
 \vec{f}(x,y,z) =\begin{pmatrix}
@@ -74,9 +74,9 @@ f_2(x,y,z)
 \begin{pmatrix}
 cos(xy)+2xy+\frac{4z}{e^{x}} \\
 exp(-x^2-y^2-z^2)
-\end{pmatrix} \qquad \text{With the requested C++ syntax} \qquad \begin{pmatrix}
-cos(x\*y)+2x\*y+4\*z / exp(x) \\
-exp(-x\*x-y\*y-z\*z)
+\end{pmatrix} \qquad \text{For the C++ syntax requested by the program :} \qquad \begin{pmatrix}
+f_1 = cos(x\*y)+2\*x\*y+4\*z / exp(x) \\
+f_2 = exp(-x\*x-y\*y-z\*z)
 \end{pmatrix}
 $$
 
