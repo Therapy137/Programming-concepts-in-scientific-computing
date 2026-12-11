@@ -78,8 +78,8 @@ f_2 = exp(-x\*x-y\*y-z\*z)
 \end{pmatrix}
 $$
 
-The program cannot distinguish a valid expression from a wrong one, so if the user inputs some wrong things the 
-code will crash. For example, do not to use "y"s if the domain is 1D. 
+The user is required to input a valid function expression. In 1D, he should only use "x" as a variable, in 2D "x" and "y"
+and in 3D he can use "x", "y" and "z".
 
 With all this information, `code.cpp` creates two files, `Generated_Function,h` and `Generated_Domains.h` which are header
 files used to compile the code that will do the computation, `ex_code.cpp`. This uses a system call, which **requires the user
