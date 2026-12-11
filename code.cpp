@@ -134,14 +134,14 @@ int main(int argc, char *argv[]) {
     if (compilation == 0) {
         system("code_new.exe run");
         system("pause");
-        system("del code_new.exe");
+        system("del code_new.exe Generated_Function.h Generated_Domains.h");
     }
 #elif defined(__linux__)
     int compilation = system(
         "g++ -I. ex_code.cpp lib/Grid.cpp lib/Integration.cpp lib/Functions.cpp lib/Point.cpp -o code_new");
     if (compilation == 0) {
         system("./code_new run");
-        system("rm code_new");
+        system("rm code_new Generated_Function.h Generated_Domains.h");
     }
 #endif
 
