@@ -5,43 +5,43 @@
 #include <vector>
 
 /**
- * @brief Une classe qui permet de calculer en plusieurs dimensions
+ * @brief A class that enables multi-dimensional computations
  *
- * Permet de faire des calculs avec des vecteurs de doubles, comme +, - ou la multiplication par un scalaire.
- * Un point est sans surprise un vecteur dans une certaine dimension
+ * Allows performing calculations with vectors of doubles, such as +, -, or scalar multiplication.
+ * Unsurprisingly, a point is a vector in a given dimension
  */
 class Point {
 private:
-    std::vector<double> p_; ///< Valeurs du point
+    std::vector<double> p_; ///< Values of the point
 public:
-    double operator[](std::size_t i) const; ///< Accès à l'élément d'incice i
-    /** @brief Initialise le vecteur
+    double operator[](std::size_t i) const; ///< Access to the element at index i
+    /** @brief Initializes the vector
      *
-     * @param values Vecteur de valeurs {x,y,z}
-     * @return Valeur à cet indice
+     * @param values Vector of values {x,y,z}
+     * @return Value at this index
      */
     Point(std::initializer_list<double> values);
-    /**@brief Permet d'additionner deux vecteurs
+    /**@brief Allows adding two vectors
      *
-     * @param other Autre #Point
-     * @return Somme des deux points, terme par terme
+     * @param other Other #Point
+     * @return Element-wise sum of the two points
      */
     Point operator+(const Point &other) const;
 
-    /**@brief Permet la soustraction entre deux vecteurs
+    /**@brief Allows subtracting two vectors
      *
-     * @param other Autre point
-     * @return Différence entre chaque terme
+     * @param other Other point
+     * @return Element-wise difference
      */
     Point operator-(const Point &other) const;
 
-    /**@brief Multiplie chaque valeur par un scalaire
+    /**@brief Multiplies each value by a scalar
      *
-     * @param scalar Valeur a multiplier
+     * @param scalar Value to multiply by
      * @return P*scalar
      */
     Point operator*(double scalar) const;
-    std::size_t Dimension() const; ///< Retourne la dimension du point
+    std::size_t Dimension() const; ///< Returns the dimension of the point
 };
 std::ostream& operator<<(std::ostream &os, const Point &pt);
 #endif //PCSC_POINT_H_

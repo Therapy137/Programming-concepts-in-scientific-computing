@@ -24,13 +24,13 @@ int main(int argc, char *argv[]) {
         int i = 1;
         for (const auto &g: grids) {
             std::cout << "=======================================================" << std::flush << std::endl;
-            std::cout << "-> Calcul pour le domaine " << i << std::flush << std::endl;
+            std::cout << "-> Calculation for the domain " << i << std::flush << std::endl;
             cm = Midpoint(*g, f).Integrate();
             ct = Trapezoidal(*g, f).Integrate();
             cs = Simpson(*g, f).Integrate();
-            std::cout << "Midpoint pour le domaine " << i << " : " << cm << std::flush << std::endl;
-            std::cout << "Trapezoidal pour le domaine " << i << " : " << ct << std::flush << std::endl;
-            std::cout << "Simpson pour le domaine " << i << " : " << cs << std::flush << std::endl;
+            std::cout << "Midpoint for the domain " << i << " : " << cm << std::flush << std::endl;
+            std::cout << "Trapezoidal for the domain " << i << " : " << ct << std::flush << std::endl;
+            std::cout << "Simpson for the domain " << i << " : " << cs << std::flush << std::endl;
             summ = summ + cm;
             sumt = sumt + ct;
             sums = sums + cs;
@@ -38,7 +38,7 @@ int main(int argc, char *argv[]) {
         }
         if (grids.size() > 1) {
             std::cout << "-------------------------------------------------------" << std::flush << std::endl;
-            std::cout << "-> Somme des domaines : " << std::endl;
+            std::cout << "-> Sum of the domains : " << std::endl;
             std::cout << "Midpoint : " << summ << std::endl;
             std::cout << "Trapezoidal : " << sumt << std::endl;
             std::cout << "Simpson : " << sums << std::endl;

@@ -60,8 +60,7 @@ For all domains, the program prompts the user for the following parameters, whic
 
 We now need information on the function we want to integrate. The user gets asked the dimension of $f$, i.e. $m$. 
 For each dimension, the user gets asked to input a literal expression of $f$. If in 2D or 3D, the user can respectively 
-also use $y$ and $z$ in the expression. **The program cannot distinguish a valid expression from a wrong one. The only 
-error he sees is if there is a $y$ or $z$ and the dimension is respectively 1 or 2.**
+also use $y$ and $z$ in the expression.
 
 The input follows the classic C++ syntax, for example, in the case of $f : \mathbb{R^3} \rightarrow \mathbb{R^2}$ : 
 
