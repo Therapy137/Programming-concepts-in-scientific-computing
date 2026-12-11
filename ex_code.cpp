@@ -8,9 +8,9 @@
 #include "Generated_Function.h"
 
 /**@file ex_code.cpp
- * @brief calcule les intégrales avec les valeurs entrées par l'utilisateur
+ * @brief Calculates the integral with the parameters entered by the user
  *
- * Les intégrales sont évaluées par les trois méthodes.
+ * The integrals are evaluated with the three methods
  */
 int main(int argc, char *argv[]) {
     if (argc > 1 && std::string(argv[1]) == "run") {
