@@ -37,48 +37,29 @@ The inline documentation is in the folder `docs/html/index.html`.
 We want to integrate a function
 
 $$
-f : \mathbb{R}^m \rightarrow \mathbb{R}^m , m \in \{1,3 \}
+    f : \mathbb{R}^n \rightarrow \mathbb{R}^m \quad n = 1,2,3 \quad m \in \mathcrs{R}
 $$
 
-on a domain in $\mathbb{R}^n$. The current program only allows for integration on a circular or rectangular shape, but 
-doesn't prevent from integrating on multiple domains.
-This means that theoretically the user can integrate on any shape of domain, if he puts in enough effort to define every 
-single subgrid.
-The domain dimension in independent of the dimension of $f$.
+The program integrates the function over a finite disjoint union of multiple domains.
+Two types of domains have been implemented: rectangular and spherical.
 
-At the start of the program, the user gets asked the dimension of the domain, which can be between 1 and 3. If the domain 
-is in 2D or 3D, the domain type can either use a rectangular grid or a circle.
-If it is in 1D, it is automatically a Grid, which is an interval in $\mathbb{R}$.
-
-He then gets asked the number of domains, which must be greater than 1. For each domain the user gets asked the type he 
-wants to use, and he then has to input different values:
-The grid is the domain formed by the cartesian product of intervals in $\mathbb{R}$, i.e.
+First, the program prompts the user for the domain dimension $n=1,2,3$ and the number $K \geq 1$ of domains in the union $\bigcup_{i=1}^K D_i$,
+where each $D_i$ is either a rectangular or a spherical domain. Note that the spherical case is available only for $n=2$ or $n=3$.
 
 $$
 [x_1, x_2] \times [y_1, y_2] \times [z_1, z_2]
 $$
 
 
-If the domain is a grid, we need:
-- $x_1$
-- $x_2$
-- If in 2D, $y_1$
-- If in 2D, $y_2$
-- If in 3D, $z_1$
-- If in 3D, $z_2$ 
-- The number of subdivisions in x
-- If in 2D, the number of subdivisions in y
-- If in 3D, the number of subdivisions in z
+The case of a rectangular grid :
+    1D : $[x_1 , x_2]$ and the number of subdivision $N_x$
+    2D : $[x_1 , x_2]$ , $[y_1 , y_2]$ and the numbers of subdivisions $N_x$ and $N_y$
+    3D : $[x_1 , x_2]$  , $[y_1 , y_2]$ , $[z_1 , z_2]$ and the numbers of subdivisions $N_x$ , $N_y$ , $N_z$
 
+The case of a spherical grid : 
+    2D : The coordinate of the center $(C_x, C_y)$, the radius R and the numbers of subdivisions N_x , N_x
+    3D : The coordinate of the center $(C_x, C_y, C_z)$, the radius R and the numbers of subvisions $N_x$ , $N_y$ , $N_z$
 
-If the domain is circular, we need:
-- The coordinate of the center in x
-- The coordinate of the center in y
-- If in 3D, The coordinate of the center in z
-- The radius of the circle/sphere
-- The number of subdivisions in x
-- The number of subdivisions in y
-- If in 3D, the number of subdivisions in z
 
 We now need information on the function we want to integrate. The user gets asked the dimension of $f$, i.e. $m$. 
 For each dimension, the user gets asked to input a literal expression of $f$. If in 2D or 3D, the user can respectively 
