@@ -43,21 +43,24 @@ $$
 The program integrates the function over a finite disjoint union of multiple domains.
 Two types of domains have been implemented: rectangular and spherical.
 
+## Domains implemntation :
+
 First, the program prompts the user for the domain dimension $n=1,2,3$ and the number $K \geq 1$ of domains in the union $\bigcup_{i=1}^K D_i$,
 where each $D_i$ is either a rectangular or a spherical domain. Note that the spherical case is available only for $n=2$ or $n=3$. 
 For all domains, the program prompts the user for the following parameters, which depend on the type of domain:
 
-#### Rectangular grid
+### Rectangular grid
 
 - **1D**: The interval $[x_1, x_2]$ and the number of subdivisions $N_x$.
 - **2D**: The intervals $[x_1, x_2]$, $[y_1, y_2]$ and the numbers of subdivisions $N_x$ , $N_y$.
 - **3D**: The intervals $[x_1, x_2]$, $[y_1, y_2]$, $[z_1, z_2]$ and the numbers of subdivisions $N_x$ , $N_y$ , $N_z$.
 
-#### Spherical grid
+### Spherical grid
 
 - **2D**: The coordinates of the center $(C_x, C_y)$, the radius $R$ and the numbers of subdivisions $N_x$ , $N_y$.
 - **3D**: The coordinates of the center $(C_x, C_y, C_z)$, the radius $R$ and the numbers of subdivisions $N_x$ , $N_y$ , $N_z$.
 
+## Functions implementation :
 
 We now need information on the function we want to integrate. The user gets asked the dimension of $f$, i.e. $m$. 
 For each dimension, the user gets asked to input a literal expression of $f$. If in 2D or 3D, the user can respectively 
