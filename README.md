@@ -63,7 +63,7 @@ For each dimension, the user gets asked to input a literal expression of $f$. If
 also use $y$ and $z$ in the expression. **The program cannot distinguish a valid expression from a wrong one. The only 
 error he sees is if there is a $y$ or $z$ and the dimension is respectively 1 or 2.**
 
-The input follows the classic C++ syntax, for example, in the case of $ f : \mathbb{R^3} \rightarrow \mathbb{R^2} $ : 
+The input follows the classic C++ syntax, for example, in the case of $f : \mathbb{R^3} \rightarrow \mathbb{R^2}$ : 
 
 $$
 \vec{f}(x,y,z) =\begin{pmatrix}
