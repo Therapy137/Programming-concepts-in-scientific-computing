@@ -67,7 +67,7 @@ error he sees is if there is a $y$ or $z$ and the dimension is respectively 1 or
 The input follows the classic C++ syntax, for example:
 
 $$
-f(x) =\begin{pmatrix}
+\vec{f}(x,y,z) =\begin{pmatrix}
 f_1(x,y,z) \\
 f_2(x,y,z)
 \end{pmatrix} = 
