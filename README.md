@@ -44,8 +44,8 @@ The program integrates the function over a finite disjoint union of multiple dom
 Two types of domains have been implemented: rectangular and spherical.
 
 First, the program prompts the user for the domain dimension $n=1,2,3$ and the number $K \geq 1$ of domains in the union $\bigcup_{i=1}^K D_i$,
-where each $D_i$ is either a rectangular or a spherical domain. Note that the spherical case is available only for $n=2$ or $n=3$.
-
+where each $D_i$ is either a rectangular or a spherical domain. Note that the spherical case is available only for $n=2$ or $n=3$. 
+For all domains, the program prompts the user for the following parameters, which depend on the type of domain:
 
 #### Rectangular grid
 
@@ -67,10 +67,16 @@ error he sees is if there is a $y$ or $z$ and the dimension is respectively 1 or
 The input follows the classic C++ syntax, for example:
 
 $$
-f(x) =
+f(x) =\begin{pmatrix}
+f_1(x,y,z) \\
+f_2(x,y,z)
+\end{pmatrix} = 
 \begin{pmatrix}
-x^2+2x+\frac{4}{e^{x}} \\
-x+5
+cos(xy)+2xy+\frac{4z}{e^{x}} \\
+exp(-x^2-y^2-z^2)
+\end{pmatrix} \quad \text{With the requested C++ syntax} \begin{pmatrix}
+cos(x*y)+2x*y+\frac{4*z}{exp(x)} \\
+exp(-x*x-y*y-z*z)
 \end{pmatrix}
 $$
 
