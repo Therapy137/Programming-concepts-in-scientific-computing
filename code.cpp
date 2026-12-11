@@ -40,12 +40,12 @@ int main(int argc, char *argv[]) {
     std::string const domain_file_name = "Generated_Domains.h";
     DomainFile domain_file(domain_file_name);
     do {
-        domain_dim = GetInput<int>("Spécifiez la dimension n = 1,2,3 de l'espace d'intégration : ");
+        domain_dim = GetInput<int>("Specifiez la dimension n = 1,2,3 de l'espace d'integration : ");
     } while ((domain_dim < 1) || (domain_dim > 3));
 
 
     do {
-        domain_num = GetInput<int>("Sur l'union de combien de domaines souhaitez-vous intégrer ? : ");
+        domain_num = GetInput<int>("Sur l'union de combien de domaines souhaitez-vous integrer ? : ");
     } while (domain_num < 1);
     for (int k = 0; k < domain_num; ++k) {
         std::vector<double> bounds, center;
@@ -53,7 +53,7 @@ int main(int argc, char *argv[]) {
         if (domain_dim != 1) {
             do {
                 domain_type = GetInput<int>(
-                    "Veuillez specifier le type du domaine, rectangulaire (saisir 0) ou sphérique (saisir 1) :");
+                    "Veuillez specifier le type du domaine, rectangulaire (saisir 0) ou spherique (saisir 1) :");
             } while ((domain_type != 0) && (domain_type != 1));
         } else {
             domain_type = 0;
@@ -64,7 +64,7 @@ int main(int argc, char *argv[]) {
             double radius;
             for (int i = 0; i < domain_dim; ++i) {
                 double x;
-                x = GetInput<double>("Veuillez entrer les coordonnees du centre de la sphere/boule pour la dimension " + std::to_string(i + 1) + ": ");
+                x = GetInput<double>("Veuillez entrer les coordonnees du centre de la sphere/boule pour la dimension " + std::to_string(i + 1) + " : ");
                 center.push_back(x);
             }
 
@@ -96,7 +96,7 @@ int main(int argc, char *argv[]) {
                 int num;
                 do {
                     num = GetInput<int>(
-                        "Entrez un nombre pair de subdivisions pour la dimension " + std::to_string(i + 1) + ":");
+                        "Entrez un nombre pair de subdivisions pour la dimension " + std::to_string(i + 1) + " : ");
                 } while (num < 1 || num % 2 != 0);
                 n.push_back(num);
                 num = 0;
