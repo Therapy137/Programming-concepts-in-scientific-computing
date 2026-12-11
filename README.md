@@ -43,6 +43,8 @@ Two types of domains have been implemented: rectangular and spherical.
 
 First, the program prompts the user for the ambient space dimension $n=1,2,3$ and the number $K \geq 1$ of domains in the union $\bigcup_{i=1}^K D_i \subset \mathbb{R^n}$,
 where each $D_i$ is either a rectangular or a spherical domain. Note that the spherical case is available only for $n=2$ or $n=3$. 
+**The program does not handle non-disjoint unions, in the event of overlap, the intersection regions are integrated as many times as 
+the number of domains they belong to, which yields an incorrect result **.
 For all domains, the program prompts the user for the following parameters, which depend on the type of domain:
 
 ### Rectangular grid
@@ -79,7 +81,8 @@ f_2 = exp(-x\*x-y\*y-z\*z)
 $$
 
 The user is required to input a valid function expression. In 1D, he should only use "x" as a variable, in 2D "x" and "y"
-and in 3D he can use "x", "y" and "z".
+and in 3D he can use "x", "y" and "z". The result will be a vector in $\mathbb{R^m}$, whose i-th component is the integral of $f_i$
+over the union of all the considered domains. 
 
 With all this information, `code.cpp` creates two files, `Generated_Function,h` and `Generated_Domains.h` which are header
 files used to compile the code that will do the computation, `ex_code.cpp`. This uses a system call, which **requires the user
@@ -118,16 +121,14 @@ It contains the following tests:
 # 4. TODOs and perspectives
 
 ### TODOs
-- Fix the integration if there is a singularity but the integral still converges
-- Change the way Grid works, i.e. store cells
-- Use a more convenient way to input domains and functions
+- Support non-disjoint unions 
+- Allow integration over domains defined parametrically.
 - Check if the function is valid before execution
+- Integrate in higher dimensions
 
 ### Perspectives
-- The program can only integrate on circular and rectangular domains, it would be nice if it could integrate on any type of
-domain.
-- Integrate in higher dimensions
-- Integrate functions with no closed form
+- Provide the ability to specify the integration domain via a graphical interface, by freehand drawing, prior to performing the integration over it.
+- Support for line integrals (along curves) and surface/flux integrals (across surfaces), i.e. integration over domains of lower dimension than the ambient space.
 - Graphical interface
 
 # 5. Statement on the use of LLM
