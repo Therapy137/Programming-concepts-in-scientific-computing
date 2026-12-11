@@ -139,8 +139,8 @@ It contains the following tests:
 - 1D integrals within a certain tolerance
 - 2D integrals within a certain tolerance
 - 3D integrals within a certain tolerance
-- Integrals on circular domain
-- Integrals on spherical domain
+- Integrals on a disk
+- Integrals on a ball
 - Jacobian tests in 2D and 3D
 
 # 4. TODOs and perspectives
