@@ -18,7 +18,7 @@ T GetInput(std::string text) {
     T value;
     std::cout << text << std::flush;
     while (!(std::cin >> value)) {
-        std::cout << "Erreur de lecture, veuillez recommencer" << std::endl;
+        std::cout << "Reading error, please retry" << std::endl;
         std::cin.clear();
         std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\n');
         std::cout << text << std::flush;
@@ -41,12 +41,12 @@ int main(int argc, char *argv[]) {
     DomainFile domain_file(domain_file_name);
     do {
         domain_dim = GetInput<int>(
-            "Quelle dimension du domaine souhaitez-vous utiliser ( i.e la valeur de n ) ? (1, 2 ou 3) : ");
+            "What domain dimension do you want to use ( i.e value of n ) ? (1, 2 or 3) : ");
     } while ((domain_dim < 1) || (domain_dim > 3));
 
 
     do {
-        domain_num = GetInput<int>("L'union de combien de domaines souhaitez-vous utiliser ? : ");
+        domain_num = GetInput<int>("How many domain unions do you want to use ? : ");
     } while (domain_num < 1);
     for (int k = 0; k < domain_num; ++k) {
         std::vector<double> bounds, center;
@@ -54,7 +54,7 @@ int main(int argc, char *argv[]) {
         if (domain_dim != 1) {
             do {
                 domain_type = GetInput<int>(
-                    "Voulez-vous utiliser un domaine rectangulaire (entrez 0) ou spherique (entrez 1) :");
+                    "Do you want to use a rectangle shape domain (enter 0) ou spherical (enter 1) :");
             } while ((domain_type != 0) && (domain_type != 1));
         } else {
             domain_type = 0;
@@ -66,20 +66,20 @@ int main(int argc, char *argv[]) {
             for (int i = 0; i < domain_dim; ++i) {
                 double x;
                 x = GetInput<double>(
-                    "Entrez la coordonee du centre de la sphere/boule pour la dimension " + std::to_string(i + 1) +
+                    "Center coordinate for the disk/ball in the dimension " + std::to_string(i + 1) +
                     ": ");
                 center.push_back(x);
             }
 
             do {
-                radius = GetInput<double>("Entrez le rayon de la sphere/boule : ");
+                radius = GetInput<double>("Radius of the disk/ball : ");
             } while (radius <= 0);
             for (int i = 0; i < domain_dim; ++i) {
                 int num;
                 do {
                     num = GetInput<int>(
-                        "Entrez le nombre de subdivisions pour la dimension " + std::to_string(i + 1) +
-                        " (doit etre pair) : ");
+                        "Number of subdivisions in the dimension " + std::to_string(i + 1) +
+                        " (must be even) : ");
                 } while (num < 1 || num % 2 != 0);
                 n.push_back(num);
             }
@@ -89,9 +89,9 @@ int main(int argc, char *argv[]) {
                 double min = 1, max = 0;
                 do {
                     min = GetInput<double>(
-                        "Entrez la valeur min pour la dimension " + std::to_string(i + 1) + " (max > min) : ");
+                        "Enter the minimum for the dimension " + std::to_string(i + 1) + " (max > min) : ");
                     max = GetInput<double>(
-                        "Entrez la valeur max pour la dimension " + std::to_string(i + 1) + " (max > min) : ");
+                        "Enter the maximum for the dimension " + std::to_string(i + 1) + " (max > min) : ");
                 } while (min > max);
                 bounds.push_back(min);
                 bounds.push_back(max);
@@ -100,8 +100,8 @@ int main(int argc, char *argv[]) {
                 int num;
                 do {
                     num = GetInput<int>(
-                        "Entrez le nombre de subdivisions pour la dimension " + std::to_string(i + 1) +
-                        " (cette valeur doit etre pair) : ");
+                        "Number of subdivisions in the dimension " + std::to_string(i + 1) +
+                        " (must be even) : ");
                 } while (num % 2 != 0 || num < 1);
                 n.push_back(num);
                 num = 0;
@@ -116,13 +116,13 @@ int main(int argc, char *argv[]) {
     domain_file.Write();
     do {
         func_dim = GetInput<int>(
-            "Quelle dimension souhaitez-vous pour l'espace d'arrivee de f ( i.e la valeur de m ) : ");
+            "What dimension do you want for the integrand ( i.e value of m ) : ");
     } while (func_dim < 1 || func_dim > 3);
 
     std::vector<std::string> expressions(func_dim);
     for (int i = 0; i < func_dim; ++i) {
         std::cout <<
-                "Entrez les expressions des fonctions f_i en utilisant la syntaxe C++, par exemple exp(-x*x)*cos(y) + z :\nf"
+                "Enter the expression of the function using the C++ syntax, for example exp(-x*x)*cos(y) + z :\nf"
                 + std::to_string(i + 1) + " : ";
         std::getline(std::cin, expressions[i]);
     }
