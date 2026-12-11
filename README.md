@@ -78,6 +78,9 @@ f_2 = exp(-x\*x-y\*y-z\*z)
 \end{pmatrix}
 $$
 
+The program cannot distinguish a valid expression from a wrong one, so if the user inputs some wrong things the 
+code will crash. For example, do not to use "y"s if the domain is 1D. 
+
 With all this information, `code.cpp` creates two files, `Generated_Function,h` and `Generated_Domains.h` which are header
 files used to compile the code that will do the computation, `ex_code.cpp`. This uses a system call, which **requires the user
 to have `g++` as a command on his machine.** For this to work, the user must also make sure to be in the right working 
@@ -118,6 +121,7 @@ It contains the following tests:
 - Fix the integration if there is a singularity but the integral still converges
 - Change the way Grid works, i.e. store cells
 - Use a more convenient way to input domains and functions
+- Check if the function is valid before execution
 
 ### Perspectives
 - The program can only integrate on circular and rectangular domains, it would be nice if it could integrate on any type of
