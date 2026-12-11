@@ -41,7 +41,7 @@ Two types of domains have been implemented: rectangular and spherical.
 
 ## 2.1 Domains implementation :
 
-First, the program prompts the user for the domain dimension $n=1,2,3$ and the number $K \geq 1$ of domains in the union $\bigcup_{i=1}^K D_i$,
+First, the program prompts the user for the ambient space dimension $n=1,2,3$ and the number $K \geq 1$ of domains in the union $\bigcup_{i=1}^K D_i \quad \subset \quad \mathbb{R^n}$,
 where each $D_i$ is either a rectangular or a spherical domain. Note that the spherical case is available only for $n=2$ or $n=3$. 
 For all domains, the program prompts the user for the following parameters, which depend on the type of domain:
 
@@ -63,7 +63,7 @@ For each dimension, the user gets asked to input a literal expression of $f$. If
 also use $y$ and $z$ in the expression. **The program cannot distinguish a valid expression from a wrong one. The only 
 error he sees is if there is a $y$ or $z$ and the dimension is respectively 1 or 2.**
 
-The input follows the classic C++ syntax, for example, in the case of $n=3$ and $m=2$ : 
+The input follows the classic C++ syntax, for example, in the case of $ f : \mathbb{R}^3 \rightarrow \mathbb{R}^2 $ : 
 
 $$
 \vec{f}(x,y,z) =\begin{pmatrix}
