@@ -20,11 +20,9 @@ To compile the tests with CMake, go in the main folder (where there is code.cpp,
 
 ```shell
 cmake .
-```
-and then
-```shell
 make
 ```
+
 This will create the executable `main_code` that you can then run.
 
 To see the documentation with Doxygen, simply go in the same folder as for cmake and use:
