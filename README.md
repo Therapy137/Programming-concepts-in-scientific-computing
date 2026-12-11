@@ -37,7 +37,7 @@ The inline documentation is in the folder `docs/html/index.html`.
 We want to integrate a function
 
 $$
-    f : \mathbb{R}^n \rightarrow \mathbb{R}^m \quad n = 1,2,3 \quad m \in \mathcrs{R}
+    f : \mathbb{R}^n \rightarrow \mathbb{R}^m \quad n = 1,2,3 \quad m \in \mathbb{R}
 $$
 
 The program integrates the function over a finite disjoint union of multiple domains.
